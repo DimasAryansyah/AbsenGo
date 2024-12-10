@@ -24,7 +24,7 @@
 
 _(silahkan edit sesuai kebutuhan, ex:)_
 
-- [Slide of Presentation](https://docs.google.com/document/d/1bPGjn7Rvay0zGrY_xNADfGRzaEJmt15vxmGNOXK26lc/edit?usp=sharing)
+- [Slide of Presentation](https://docs.google.com/presentation/d/15HVNFGTjYR1iCSKRMPxwZwLtHt6H_FRtjJdUnICn-54/edit?usp=sharing)
 - [BPMN](https://drive.google.com/file/d/1zIGKOvjZKvxrTup9D5ApulIok7iloVyd/view?usp=sharing)
 - [Use Case](https://drive.google.com/file/d/1zIGKOvjZKvxrTup9D5ApulIok7iloVyd/view?usp=sharing)
 - [Entity Relational Diagram](https://drive.google.com/file/d/1zIGKOvjZKvxrTup9D5ApulIok7iloVyd/view?usp=sharing)
