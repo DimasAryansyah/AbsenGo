@@ -25,10 +25,10 @@
 _(silahkan edit sesuai kebutuhan, ex:)_
 
 - [Slide of Presentation](#)
-- [BPMN](https://drive.google.com/file/d/1zIGKOvjZKvxrTup9D5ApulIok7iloVyd/view?usp=sharing)
-- [Use Case](https://drive.google.com/file/d/1zIGKOvjZKvxrTup9D5ApulIok7iloVyd/view?usp=sharing)
-- [Entity Relational Diagram](#)
-- [Data Dummy](#)
+- [BPMN](https://app.diagrams.net/#G1zIGKOvjZKvxrTup9D5ApulIok7iloVyd#%7B%22pageId%22%3A%22prtHgNgQTEPvFCAcTncT%22%7D)
+- [Use Case](https://app.diagrams.net/#G1zIGKOvjZKvxrTup9D5ApulIok7iloVyd#%7B%22pageId%22%3A%22k1X9wo5Jv88P1iXmWcWR%22%7D)
+- [Entity Relational Diagram](https://app.diagrams.net/#G1zIGKOvjZKvxrTup9D5ApulIok7iloVyd#%7B%22pageId%22%3A%22HsDhHZ8axVYWWQs7q81O%22%7D)
+- [Data Dummy](https://docs.google.com/spreadsheets/d/1eq7CW8oiY0SZzhbZtrlmZClvPrYGjAeC6JC4h_xBkmQ/edit?usp=sharing)
 - [Progress of Project](#)
 
 ---
