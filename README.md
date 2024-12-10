@@ -8,7 +8,7 @@
 ### **`Kelompok 3:`**
 
 - **Chrysna Rinaldy Maturbongs**
-- **Moch. Wahyu Sampurno Utomo???**
+- **Moch. Wahyu Sampurno Utomo**
 - **Risda Rahmawati Harsono**
 - **Dimas Aryansyah**
 
