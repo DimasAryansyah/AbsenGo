@@ -25,7 +25,7 @@
 _(silahkan edit sesuai kebutuhan, ex:)_
 
 - [Slide of Presentation](#)
-- [BPMN](#)
+- [BPMN](https://drive.google.com/file/d/1zIGKOvjZKvxrTup9D5ApulIok7iloVyd/view?usp=sharing)
 - [Use Case](#)
 - [Entity Relational Diagram](#)
 - [Data Dummy](#)
