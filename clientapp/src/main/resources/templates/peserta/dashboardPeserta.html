@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Dashboard Peserta</title>
+    <!-- css -->
+    <link rel="stylesheet" th:href="@{css/dashboardPeserta.css}" />
+  </head>
+  <body>
+    <div layout:fragment="content">
+      <div class="main-content">
+        <div class="main-card">
+          <!-- Header Section -->
+          <h1>Dashboard Peserta</h1>
+          <!-- Footer Section -->
+          <div class="footer-section">
+            <p class="footer-text mb-1">© 2024 AbsenGo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- data tables - script -->
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
+    <!-- sweetalert 2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </body>
+</html>
