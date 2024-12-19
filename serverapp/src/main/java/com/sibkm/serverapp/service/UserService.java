@@ -43,6 +43,7 @@ public class UserService {
                 .orElseThrow(() -> new RuntimeException("Role not found"));
         user.setRole(role);
 
+
         // Simpan User ke dalam database
         return userRepository.save(user);
     }

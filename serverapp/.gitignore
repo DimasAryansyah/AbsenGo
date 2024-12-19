@@ -3,10 +3,10 @@ target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
-<<<<<<< HEAD
+
 
 =======
->>>>>>> 0cc0600ce77e71eb5c3b9a919704eded77c47e31
+
 ### STS ###
 .apt_generated
 .classpath
@@ -15,19 +15,19 @@ target/
 .settings
 .springBeans
 .sts4-cache
-<<<<<<< HEAD
+
 
 =======
->>>>>>> 0cc0600ce77e71eb5c3b9a919704eded77c47e31
+
 ### IntelliJ IDEA ###
 .idea
 *.iws
 *.iml
 *.ipr
-<<<<<<< HEAD
+
 
 =======
->>>>>>> 0cc0600ce77e71eb5c3b9a919704eded77c47e31
+
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
@@ -40,6 +40,6 @@ build/
 <<<<<<< HEAD
 
 =======
->>>>>>> 0cc0600ce77e71eb5c3b9a919704eded77c47e31
+
 ### VS Code ###
 .vscode/
