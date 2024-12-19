@@ -2,7 +2,9 @@ package com.sibkm.serverapp.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import java.util.Set;
+import java.util.*;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty.Access;
 
 @Data
 @NoArgsConstructor
@@ -16,6 +18,10 @@ public class Role {
     private Long id_role;
 
     private String role;
+
+    @OneToMany
+    @JsonProperty(access = Access.WRITE_ONLY)
+    private List<User> users;
 
     // Many-to-Many dengan Priviledge
     @ManyToMany

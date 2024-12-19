@@ -1,5 +1,6 @@
 package com.sibkm.serverapp.controller;
 
+import com.sibkm.serverapp.DTO.RoleDTO;
 import com.sibkm.serverapp.entity.Role;
 import com.sibkm.serverapp.service.RoleService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,15 +16,18 @@ public class RoleController {
     private RoleService roleService;
 
     @GetMapping
-    public List<Role> getAllRoles() {
-        return roleService.getAllRoles();
+    public List<RoleDTO> getAllRoles() {
+        return roleService.getAllRoleDTOs();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Role> getRoleById(@PathVariable Long id) {
-        return roleService.getRoleById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        try {
+            Role role = roleService.getById(id);
+            return ResponseEntity.ok(role);
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @PostMapping

@@ -1,5 +1,7 @@
 package com.sibkm.serverapp.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -20,5 +22,6 @@ public class Agenda {
 
     @ManyToOne
     @JoinColumn(name = "id_user", referencedColumnName = "id_user")
+    @JsonIgnore
     private User user;
 }

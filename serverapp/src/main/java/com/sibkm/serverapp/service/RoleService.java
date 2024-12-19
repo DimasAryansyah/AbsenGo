@@ -1,24 +1,26 @@
 package com.sibkm.serverapp.service;
 
+import com.sibkm.serverapp.DTO.RoleDTO;
 import com.sibkm.serverapp.entity.Role;
 import com.sibkm.serverapp.repository.RoleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class RoleService {
     @Autowired
     private RoleRepository roleRepository;
 
-    public List<Role> getAllRoles() {
-        return roleRepository.findAll();
+    public List<RoleDTO> getAllRoleDTOs() {
+        return roleRepository.findAllRoleDTOs(); // Panggil metode yang sudah didefinisikan
     }
 
-    public Optional<Role> getRoleById(Long id) {
-        return roleRepository.findById(id);
+    // Metode untuk mendapatkan Role berdasarkan ID
+    public Role getById(Long id) {
+        return roleRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Role with ID " + id + " not found"));
     }
 
     public Role saveRole(Role role) {
@@ -35,4 +37,5 @@ public class RoleService {
     public void deleteRole(Long id) {
         roleRepository.deleteById(id);
     }
+
 }

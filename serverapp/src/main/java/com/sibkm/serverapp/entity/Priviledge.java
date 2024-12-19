@@ -1,7 +1,10 @@
 package com.sibkm.serverapp.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty.Access;
 import jakarta.persistence.*;
 import lombok.*;
+import java.util.Set;
 
 @Data
 @NoArgsConstructor
@@ -15,4 +18,8 @@ public class Priviledge {
     private Long id_priviledge;
 
     private String priviledge;
+
+    @ManyToMany(mappedBy = "priviledges")
+    @JsonProperty(access = Access.WRITE_ONLY)
+    private Set<Role> roles;
 }
