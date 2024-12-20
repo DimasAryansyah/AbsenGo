@@ -8,8 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
+import java.util.*;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class UserService {
@@ -32,17 +33,20 @@ public class UserService {
 
     // With-DTO
     @Transactional
-    public User saveUser(User user) {
-        // Pastikan Role yang dikaitkan dengan user sudah valid
-        if (user.getRole() == null || user.getRole().getId_role() == null) {
-            throw new RuntimeException("Role cannot be null");
+    public User saveUser(User user, Set<Long> roleIds) {
+        // Pastikan daftar Role ID tidak kosong
+        if (roleIds == null || roleIds.isEmpty()) {
+            throw new RuntimeException("Role IDs cannot be null or empty");
         }
 
-        // Verifikasi Role ID
-        Role role = roleRepository.findById(user.getRole().getId_role())
-                .orElseThrow(() -> new RuntimeException("Role not found"));
-        user.setRole(role);
+        // Verifikasi setiap Role berdasarkan ID
+        Set<Role> role = roleRepository.findAllById(roleIds).stream().collect(Collectors.toSet());
+        if (role.isEmpty()) {
+            throw new RuntimeException("No valid roles found for the provided IDs");
+        }
 
+        // Kaitkan Role yang valid ke User
+        user.setRole(role);
 
         // Simpan User ke dalam database
         return userRepository.save(user);

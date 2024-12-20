@@ -1,53 +1,54 @@
-package com.sibkm.serverapp.model;
+// package com.sibkm.serverapp.model;
 
-import com.sibkm.serverapp.entity.User;
-import com.sibkm.serverapp.entity.Role;
-import lombok.AllArgsConstructor;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
+// import com.sibkm.serverapp.entity.User;
+// import com.sibkm.serverapp.entity.Role;
+// import lombok.AllArgsConstructor;
+// import org.springframework.security.core.GrantedAuthority;
+// import org.springframework.security.core.authority.SimpleGrantedAuthority;
+// import org.springframework.security.core.userdetails.UserDetails;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+// import java.util.ArrayList;
+// import java.util.Collection;
+// import java.util.List;
 
-@AllArgsConstructor
-public class AppUserDetail implements UserDetails {
+// @AllArgsConstructor
+// public class AppUserDetail implements UserDetails {
 
-    private User user;
+// private User user;
 
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        List<GrantedAuthority> authorities = new ArrayList<>();
+// @Override
+// public Collection<? extends GrantedAuthority> getAuthorities() {
+// List<GrantedAuthority> authorities = new ArrayList<>();
 
-        // Ambil role pengguna
-        Role role = user.getRole();
-        if (role != null) {
-            // Tambahkan role ke daftar authorities
-            authorities.add(new SimpleGrantedAuthority("ROLE_" + role.getRole().toUpperCase()));
+// // Ambil role pengguna
+// Role role = user.getRole();
+// if (role != null) {
+// // Tambahkan role ke daftar authorities
+// authorities.add(new SimpleGrantedAuthority("ROLE_" +
+// role.getRole().toUpperCase()));
 
-            // Tambahkan privileges dari role ke daftar authorities
-            role.getPriviledges().forEach(priviledge -> {
-                String priviledgeName = priviledge.getPriviledge().toUpperCase();
-                authorities.add(new SimpleGrantedAuthority(priviledgeName));
-            });
-        }
+// // Tambahkan privileges dari role ke daftar authorities
+// role.getPriviledges().forEach(priviledge -> {
+// String priviledgeName = priviledge.getPriviledge().toUpperCase();
+// authorities.add(new SimpleGrantedAuthority(priviledgeName));
+// });
+// }
 
-        return authorities;
-    }
+// return authorities;
+// }
 
-    @Override
-    public String getPassword() {
-        return user.getPassword();
-    }
+// @Override
+// public String getPassword() {
+// return user.getPassword();
+// }
 
-    @Override
-    public String getUsername() {
-        return user.getUsername();
-    }
-    
-    @Override
-    public boolean isEnabled() {
-        return true;
-    }
-}
+// @Override
+// public String getUsername() {
+// return user.getUsername();
+// }
+
+// @Override
+// public boolean isEnabled() {
+// return true;
+// }
+// }

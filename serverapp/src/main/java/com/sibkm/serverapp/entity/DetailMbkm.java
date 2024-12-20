@@ -19,10 +19,6 @@ public class DetailMbkm {
     private Bidang bidang;
 
     @OneToOne
-    @JoinColumn(name = "id_user", referencedColumnName = "id_user")
-    private User user;
-
-    @OneToOne
     @JoinColumn(name = "id_detail_user", referencedColumnName = "id_detail_user")
     private DetailUser detailuser;
 

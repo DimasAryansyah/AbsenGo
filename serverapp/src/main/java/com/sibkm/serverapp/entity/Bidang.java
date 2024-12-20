@@ -16,8 +16,4 @@ public class Bidang {
 
     private String nama_bidang;
 
-    // Relasi One-to-One dengan User
-    @OneToOne
-    @JoinColumn(name = "id_user", referencedColumnName = "id_user")
-    private User user;
 }

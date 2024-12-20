@@ -19,12 +19,11 @@ public class Role {
 
     private String role;
 
-    @OneToMany
+    @ManyToMany(mappedBy = "role")
     @JsonProperty(access = Access.WRITE_ONLY)
     private List<User> users;
 
-    // Many-to-Many dengan Priviledge
-    @ManyToMany
-    @JoinTable(name = "role_priviledge", joinColumns = @JoinColumn(name = "id_role"), inverseJoinColumns = @JoinColumn(name = "id_priviledge"))
-    private Set<Priviledge> priviledges;
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinTable(name = "tb_tr_role_priviledge", joinColumns = @JoinColumn(name = "role_id"), inverseJoinColumns = @JoinColumn(name = "priviledge_id"))
+    private List<Priviledge> priviledges;
 }

@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class RoleDTO {
 
-    private Long idRole;
+    private Long id_role;
     private String role;
     private Set<PriviledgeDTO> priviledges;
 }

@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonProperty.Access;
 import jakarta.persistence.*;
 import lombok.*;
-import java.util.Set;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -21,5 +21,5 @@ public class Priviledge {
 
     @ManyToMany(mappedBy = "priviledges")
     @JsonProperty(access = Access.WRITE_ONLY)
-    private Set<Role> roles;
+    private List<Role> roles;
 }
