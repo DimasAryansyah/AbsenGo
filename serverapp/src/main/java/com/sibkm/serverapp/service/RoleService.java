@@ -14,10 +14,9 @@ public class RoleService {
     private RoleRepository roleRepository;
 
     public List<RoleDTO> getAllRoleDTOs() {
-        return roleRepository.findAllRoleDTOs(); // Panggil metode yang sudah didefinisikan
+        return roleRepository.findAllRoleDTOs();
     }
 
-    // Metode untuk mendapatkan Role berdasarkan ID
     public Role getById(Long id) {
         return roleRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Role with ID " + id + " not found"));

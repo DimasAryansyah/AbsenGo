@@ -18,14 +18,12 @@ public class AppUserDetail implements UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
         List<GrantedAuthority> authorities = new ArrayList<>();
 
-        // Iterasi melalui role pengguna
-        Set<Role> roles = user.getRole(); // Ambil koleksi Role dari User
+        Set<Role> roles = user.getRole();
         if (roles != null) {
             for (Role role : roles) {
-                // Tambahkan role ke daftar authorities
+
                 authorities.add(new SimpleGrantedAuthority("ROLE_" + role.getRole().toUpperCase()));
 
-                // Tambahkan privileges dari role ke daftar authorities
                 role.getPriviledges().forEach(priviledge -> {
                     String priviledgeName = priviledge.getPriviledge().toUpperCase();
                     authorities.add(new SimpleGrantedAuthority(priviledgeName));

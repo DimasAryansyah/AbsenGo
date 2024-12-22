@@ -31,24 +31,20 @@ public class UserService {
         return userRepository.findById(id);
     }
 
-    // With-DTO
     @Transactional
     public User saveUser(User user, Set<Long> roleIds) {
-        // Pastikan daftar Role ID tidak kosong
+
         if (roleIds == null || roleIds.isEmpty()) {
             throw new RuntimeException("Role IDs cannot be null or empty");
         }
 
-        // Verifikasi setiap Role berdasarkan ID
         Set<Role> role = roleRepository.findAllById(roleIds).stream().collect(Collectors.toSet());
         if (role.isEmpty()) {
             throw new RuntimeException("No valid roles found for the provided IDs");
         }
 
-        // Kaitkan Role yang valid ke User
         user.setRole(role);
 
-        // Simpan User ke dalam database
         return userRepository.save(user);
     }
 

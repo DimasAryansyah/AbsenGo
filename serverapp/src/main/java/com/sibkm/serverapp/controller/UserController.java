@@ -19,7 +19,6 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    // Get all users
     @GetMapping
     public List<UserDTO> getAllUsers() {
         return userService.getAllUsers().stream()
@@ -28,12 +27,10 @@ public class UserController {
                         user.getUsername(),
                         user.getPassword(),
                         user.getEmail(),
-                        user.getRole().stream().map(Role::getId_role).collect(Collectors.toSet()) // Mapping Role IDs
-                ))
+                        user.getRole().stream().map(Role::getId_role).collect(Collectors.toSet())))
                 .collect(Collectors.toList());
     }
 
-    // Get user by ID
     @GetMapping("/{id}")
     public ResponseEntity<UserDTO> getUserById(@PathVariable Long id) {
         Optional<User> userOptional = userService.getUserById(id);
@@ -51,23 +48,19 @@ public class UserController {
         }
     }
 
-    // Create a new user with roles
     @PostMapping
     public ResponseEntity<UserDTO> createUser(@RequestBody UserDTO userDTO) {
         if (userDTO.getRoleIds() == null || userDTO.getRoleIds().isEmpty()) {
             throw new RuntimeException("Role IDs cannot be null or empty");
         }
 
-        // Mapping DTO ke Entity
         User user = new User();
         user.setUsername(userDTO.getUsername());
         user.setPassword(userDTO.getPassword());
         user.setEmail(userDTO.getEmail());
 
-        // Simpan user dengan role IDs
         User savedUser = userService.saveUser(user, userDTO.getRoleIds());
 
-        // Mapping kembali ke DTO
         UserDTO savedUserDTO = new UserDTO(
                 savedUser.getId_user(),
                 savedUser.getUsername(),
@@ -78,7 +71,6 @@ public class UserController {
         return ResponseEntity.ok(savedUserDTO);
     }
 
-    // Update user
     @PutMapping("/{id}")
     public ResponseEntity<UserDTO> updateUser(@PathVariable Long id, @RequestBody UserDTO userDTO) {
         Optional<User> userOptional = userService.getUserById(id);
@@ -88,7 +80,6 @@ public class UserController {
             user.setPassword(userDTO.getPassword());
             user.setEmail(userDTO.getEmail());
 
-            // Update roles jika ada di DTO
             if (userDTO.getRoleIds() != null && !userDTO.getRoleIds().isEmpty()) {
                 Set<Long> roleIds = userDTO.getRoleIds();
                 user.setRole(userService.saveUser(user, roleIds).getRole());
@@ -109,7 +100,6 @@ public class UserController {
         }
     }
 
-    // Delete user
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
         Optional<User> userOptional = userService.getUserById(id);

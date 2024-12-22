@@ -20,8 +20,7 @@ public class AuthController {
 
     private final AuthService authService;
 
-    // Endpoint untuk registrasi pengguna
-    @PostMapping("/auth/registration")
+    @PostMapping("/registration")
     public User registration(@RequestBody RegistrationRequest registrationRequest) {
         return authService.registration(registrationRequest);
     }
@@ -32,8 +31,7 @@ public class AuthController {
         return authService.addRole(idUser, role);
     }
 
-    // Endpoint untuk login pengguna
-    @PostMapping("auth/login")
+    @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest loginRequest,
             HttpServletRequest request,
             HttpServletResponse response) {

@@ -12,16 +12,10 @@ public class RegistrationRequest {
     private String username;
     private String password;
     private String email;
-
-    // DetailUser attributes
     private String namaDepan;
     private String namaBelakang;
-
-    // DetailMbkm attributes
     private String jenis;
     private String kampus;
     private String jurusan;
-
-    // Bidang attributes
     private String namaBidang;
 }
