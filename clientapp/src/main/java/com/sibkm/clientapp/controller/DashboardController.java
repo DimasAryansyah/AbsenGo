@@ -6,14 +6,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class DashboardController {
 
-    @GetMapping("/dashboardPeserta")
+    @GetMapping("/dashboard-peserta")
     public String dashboardPeserta() {
-        return "peserta/dashboardPeserta"; // Menampilkan halaman login, bukan redirect
+        return "peserta/dashboardPeserta";
     }
 
-    @GetMapping("/dashboardMentor")
-    public String dashboardMentor() {
-        return "mentor/dashboardMentor"; // Menampilkan halaman login, bukan redirect
-    }
+    // @GetMapping("/dashboard-mentor")
+    // public String dashboardMentor() {
+    // return "mentor/dashboardMentor";
+    // }
 
 }

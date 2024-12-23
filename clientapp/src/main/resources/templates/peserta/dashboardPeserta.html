@@ -1,26 +1,121 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard Peserta</title>
-    <!-- css -->
-    <link rel="stylesheet" th:href="@{css/dashboardPeserta.css}" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{css/navbar.css}" />
   </head>
   <body>
-    <div layout:fragment="content">
-      <div class="main-content">
-        <div class="main-card">
-          <!-- Header Section -->
-          <h1>Dashboard Peserta</h1>
-          <!-- Footer Section -->
-          <div class="footer-section">
-            <p class="footer-text mb-1">© 2024 AbsenGo</p>
+    <!-- Panggil Fragment Navbar -->
+    <div th:replace="~{components/navbarPeserta.html :: navbar}"></div>
+
+    <div class="main-content container mt-4">
+      <div class="card p-4 shadow-sm">
+        <!-- Header Section -->
+        <div class="my-2 d-flex justify-content-between align-items-center">
+          <h3 class="fw-bold">Absensi Peserta, Muhammad Aryan</h3>
+          <p id="current-date" class="text-muted fs-5 mb-2">Tanggal:</p>
+        </div>
+
+        <!-- Form Absensi -->
+        <form id="absensiForm" class="mt-4">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="jam" class="form-label">Pilih Jam</label>
+              <input
+                type="time"
+                id="jam"
+                name="jam"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="keterangan" class="form-label">Keterangan</label>
+              <input
+                type="text"
+                id="keterangan"
+                name="keterangan"
+                class="form-control"
+                placeholder="Masukkan keterangan"
+                required
+              />
+            </div>
           </div>
+          <button type="submit" class="btn btn-success">Simpan Absensi</button>
+        </form>
+
+        <!-- Tabel Rekap Kehadiran -->
+        <h4 class="mt-4">Rekap Kehadiran</h4>
+        <table
+          class="table table-bordered table-hover table-striped text-center mt-3"
+        >
+          <thead class="table-dark">
+            <tr>
+              <th style="width: 5%">No.</th>
+              <th style="width: 20%">Tanggal</th>
+              <th style="width: 20%">Jam</th>
+              <th style="width: 55%">Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>17/12/2024</td>
+              <td>08:00</td>
+              <td>Hadir</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>18/12/2024</td>
+              <td>08:15</td>
+              <td>Hadir</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>19/12/2024</td>
+              <td>08:30</td>
+              <td>Hadir</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>20/12/2024</td>
+              <td>09:00</td>
+              <td>Izin</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Footer Section -->
+        <div class="footer-section bg-light mt-3 p-2 text-center">
+          <p class="footer-text mb-0">© 2024 AbsenGo</p>
         </div>
       </div>
     </div>
-    <!-- data tables - script -->
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const dateElement = document.getElementById("current-date");
+        const today = new Date();
+
+        // Format tanggal (contoh: 18 Desember 2024)
+        const options = { day: "numeric", month: "long", year: "numeric" };
+        const formattedDate = today.toLocaleDateString("id-ID", options);
+
+        // Update teks di dalam elemen <h1>
+        dateElement.textContent = `Tanggal: ${formattedDate}`;
+      });
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
-    <!-- sweetalert 2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </body>
 </html>
