@@ -36,6 +36,12 @@ public class AbsensiService {
         return restTemplate.exchange(url + "/" + id, HttpMethod.GET, null, Absensi.class).getBody();
     }
 
+    // Get Absensi by Date
+    public Absensi getByDate(String tanggal) {
+        // Assuming your API has an endpoint to get Absensi by date
+        return restTemplate.exchange(url + "/date/" + tanggal, HttpMethod.GET, null, Absensi.class).getBody();
+    }
+
     // Update Absensi
     public Absensi update(Long id, Absensi absensiDetails) {
         HttpEntity<Absensi> request = new HttpEntity<>(absensiDetails);

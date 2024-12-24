@@ -19,6 +19,16 @@ public class DetailAbsensiController {
         return detailAbsensiService.getAllDetailAbsensi();
     }
 
+    // Endpoint untuk mendapatkan semua DetailAbsensi berdasarkan id_user
+    // @GetMapping("/user/{id_user}")
+    // public ResponseEntity<List<DetailAbsensi>> getAllByUserId(@PathVariable Long
+    // id_user) {
+    // List<DetailAbsensi> detailAbsensiList =
+    // detailAbsensiService.getAllByUserId(id_user);
+    // return ResponseEntity.ok(detailAbsensiList); // Mengembalikan ResponseEntity
+    // dengan daftar DetailAbsensi
+    // }
+
     @GetMapping("/{id}")
     public ResponseEntity<DetailAbsensi> getDetailAbsensiById(@PathVariable Long id) {
         return detailAbsensiService.getDetailAbsensiById(id)

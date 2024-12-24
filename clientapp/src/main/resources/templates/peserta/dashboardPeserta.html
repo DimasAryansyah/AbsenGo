@@ -64,6 +64,7 @@
                 id="tanggal"
                 name="tanggal"
                 class="form-control"
+                readonly
                 required
               />
             </div>
@@ -84,17 +85,57 @@
 
         <!-- Tabel Rekap Kehadiran -->
         <h4 class="mt-4">Rekap Kehadiran</h4>
+        <!-- Form untuk Input ID User -->
+        <!-- <form th:action="@{/dashboard-peserta/data}" method="get" class="mb-3">
+          <div class="input-group">
+            <input
+              type="number"
+              name="idUser "
+              class="form-control"
+              placeholder="Masukkan ID User"
+              required
+            />
+            <button type="submit" class="btn btn-primary">
+              Tampilkan Rekap
+            </button>
+          </div>
+        </form> -->
+
+        <!-- Tabel -->
         <table
           class="table table-bordered table-hover table-striped text-center mt-3"
         >
           <thead class="table-dark">
             <tr>
               <th style="width: 5%">No.</th>
+              <th style="width: 15%">ID User</th>
+              <!-- Kolom untuk ID User -->
               <th style="width: 20%">Tanggal</th>
               <th style="width: 20%">Jam</th>
-              <th style="width: 55%">Keterangan</th>
+              <th style="width: 40%">Keterangan</th>
             </tr>
           </thead>
+          <tbody>
+            <tr th:each="detailAbsensi, iterStat : ${detailAbsensiList}">
+              <td th:text="${iterStat.index + 1}"></td>
+              <td
+                th:text="${detailAbsensi.user.id_user != null ? detailAbsensi.user.id_user : 'N/A'}"
+              ></td>
+              <!-- Menampilkan ID User -->
+              <td
+                th:text="${detailAbsensi.absensi.tanggal != null ? detailAbsensi.absensi.tanggal : 'N/A'}"
+              ></td>
+              <!-- Ambil tanggal dari Absensi -->
+              <td
+                th:text="${detailAbsensi.jam != null ? detailAbsensi.jam : 'N/A'}"
+              ></td>
+              <!-- Jam dari DetailAbsensi -->
+              <td
+                th:text="${detailAbsensi.keterangan != null ? detailAbsensi.keterangan : 'N/A'}"
+              ></td>
+              <!-- Keterangan dari DetailAbsensi -->
+            </tr>
+          </tbody>
         </table>
 
         <!-- Footer Section -->
@@ -105,6 +146,7 @@
     </div>
 
     <script>
+      // ambil data tanggal untuk absensi
       document.addEventListener("DOMContentLoaded", function () {
         const dateElement = document.getElementById("current-date");
         const today = new Date();
@@ -112,22 +154,13 @@
         // Format tanggal (contoh: 18 Desember 2024)
         const options = { day: "numeric", month: "long", year: "numeric" };
         const formattedDate = today.toLocaleDateString("id-ID", options);
+        dateElement.textContent += formattedDate;
 
-        // Update teks di dalam elemen <h1>
-        dateElement.textContent = `Tanggal: ${formattedDate}`;
-
-        // Set the date input to today's date
-        const dateInput = document.getElementById("tanggal");
-        const dateString = today.toISOString().split("T")[0]; // Format YYYY-MM-DD
-        dateInput.value = dateString; // Set the value of the date input
+        // Set today's date in the input field
+        document.getElementById("tanggal").value = today
+          .toISOString()
+          .split("T")[0];
       });
-    </script>
-
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
-      </script ```html
     </script>
   </body>
 </html>

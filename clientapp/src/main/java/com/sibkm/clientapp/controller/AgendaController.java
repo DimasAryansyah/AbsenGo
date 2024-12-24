@@ -30,7 +30,7 @@ public class AgendaController {
     @GetMapping("/tambah")
     public String tambahAgenda(Model model) {
         model.addAttribute("agenda", new Agenda());
-        return "mentor/formAgenda"; // Ganti dengan nama template Anda
+        return "mentor/formAgenda";
     }
 
     // Menambahkan data agenda

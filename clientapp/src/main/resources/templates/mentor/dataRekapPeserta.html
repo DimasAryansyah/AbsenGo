@@ -34,19 +34,39 @@
         <br />
 
         <!-- Tabel -->
+        <!-- Tabel -->
         <table
           class="table table-bordered table-hover table-striped text-center mt-3"
         >
           <thead class="table-dark">
             <tr>
-              <th>ID Peserta</th>
-              <th>Keterangan</th>
+              <th style="width: 5%">No.</th>
+              <th style="width: 15%">ID User</th>
+              <!-- Kolom untuk ID User -->
+              <th style="width: 20%">Tanggal</th>
+              <th style="width: 20%">Jam</th>
+              <th style="width: 40%">Keterangan</th>
             </tr>
           </thead>
           <tbody>
-            <tr th:each="rekap, iterStat : ${rekapList}">
-              <td th:text="${rekap.id_absensi }"></td>
-              <td th:text="${rekap.keterangan}"></td>
+            <tr th:each="detailAbsensi, iterStat : ${rekapList}">
+              <td th:text="${iterStat.index + 1}"></td>
+              <td
+                th:text="${detailAbsensi.user.id_user != null ? detailAbsensi.user.id_user : 'N/A'}"
+              ></td>
+              <!-- Menampilkan ID User -->
+              <td
+                th:text="${detailAbsensi.absensi.tanggal != null ? detailAbsensi.absensi.tanggal : 'N/A'}"
+              ></td>
+              <!-- Ambil tanggal dari Absensi -->
+              <td
+                th:text="${detailAbsensi.jam != null ? detailAbsensi.jam : 'N/A'}"
+              ></td>
+              <!-- Jam dari DetailAbsensi -->
+              <td
+                th:text="${detailAbsensi.keterangan != null ? detailAbsensi.keterangan : 'N/A'}"
+              ></td>
+              <!-- Keterangan dari DetailAbsensi -->
             </tr>
           </tbody>
         </table>
@@ -78,27 +98,6 @@
 
         // Update teks di dalam elemen <h1>
         dateElement.textContent = `Tanggal: ${formattedDate}`;
-      });
-
-      // Inisialisasi DataTables
-      $(document).ready(function () {
-        $("#rekapTable").DataTable({
-          paging: true, // Aktifkan pagination
-          searching: true, // Aktifkan pencarian
-          ordering: true, // Aktifkan pengurutan
-          lengthChange: true, // Aktifkan opsi jumlah data per halaman
-          language: {
-            search: "Cari:",
-            lengthMenu: "Tampilkan _MENU_ data per halaman",
-            info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-            paginate: {
-              first: "Pertama",
-              last: "Terakhir",
-              next: "Berikutnya",
-              previous: "Sebelumnya",
-            },
-          },
-        });
       });
     </script>
   </body>

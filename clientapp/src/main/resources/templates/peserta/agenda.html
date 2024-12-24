@@ -24,16 +24,23 @@
         </div>
 
         <!-- Tabel -->
-        <table
-          class="table table-bordered table-hover table-striped text-center mt-3"
-        >
-          <thead class="table-dark">
+        <table class="table mt-3">
+          <thead>
             <tr>
-              <th style="width: 5%">No.</th>
-              <th style="width: 30%">Judul Agenda</th>
+              <th>No.</th>
+              <th>Judul Agenda</th>
               <th>Agenda</th>
+              <th>Tahun Ajaran</th>
             </tr>
           </thead>
+          <tbody>
+            <tr th:each="agenda, iterStat : ${agendaList}">
+              <td th:text="${iterStat.index + 1}"></td>
+              <td th:text="${agenda.judul_agenda}"></td>
+              <td th:text="${agenda.agenda}"></td>
+              <td th:text="${agenda.tahun_ajaran}"></td>
+            </tr>
+          </tbody>
         </table>
 
         <!-- Footer Section -->
