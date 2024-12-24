@@ -34,70 +34,19 @@
         <br />
 
         <!-- Tabel -->
-        <!-- Tabel -->
         <table
-          id="rekapTable"
-          class="table table-bordered table-hover table-striped text-center"
+          class="table table-bordered table-hover table-striped text-center mt-3"
         >
           <thead class="table-dark">
             <tr>
-              <th style="width: 5%">No.</th>
-              <th style="width: 20%">Nama Peserta</th>
-              <th style="width: 40%">Program</th>
-              <th style="width: 10%">Hadir (Hari)</th>
-              <th style="width: 10%">Izin (Hari)</th>
-              <th style="width: 10%">Telat (Hari)</th>
+              <th>ID Peserta</th>
+              <th>Keterangan</th>
             </tr>
           </thead>
           <tbody>
-            <!-- Data Dummy -->
-            <tr>
-              <td>1</td>
-              <td>Muhammad Aryan</td>
-              <td>Magang</td>
-              <td>10</td>
-              <td>5</td>
-              <td>3</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>Riska Amelia Putri</td>
-              <td>Magang</td>
-              <td>12</td>
-              <td>2</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>Ramadhan Adi Nugroho</td>
-              <td>Magang</td>
-              <td>9</td>
-              <td>3</td>
-              <td>2</td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>Laura Cyntia</td>
-              <td>Studi Independen</td>
-              <td>11</td>
-              <td>1</td>
-              <td>2</td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td>Siti Nur Cahyani</td>
-              <td>Studi Independen</td>
-              <td>9</td>
-              <td>2</td>
-              <td>3</td>
-            </tr>
-            <tr>
-              <td>6</td>
-              <td>Hadi Royan</td>
-              <td>Studi Independen</td>
-              <td>12</td>
-              <td>1</td>
-              <td>2</td>
+            <tr th:each="rekap, iterStat : ${rekapList}">
+              <td th:text="${rekap.id_absensi }"></td>
+              <td th:text="${rekap.keterangan}"></td>
             </tr>
           </tbody>
         </table>

@@ -35,11 +35,6 @@ public class AgendaService {
                                 .getBody();
         }
 
-        // Region count
-        // public int countRegions() {
-        // return getAll().size();
-        // }
-
         // Get By Id
         public Agenda getByid(Long id) {
                 log.info("endpoint serverapp = {}", url.concat("/" + id));

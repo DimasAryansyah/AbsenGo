@@ -30,36 +30,34 @@
 
         <!-- Tabel -->
         <table
-          id="example"
-          class="table table-bordered table-hover table-striped text-center"
+          class="table table-bordered table-hover table-striped text-center mt-3"
         >
           <thead class="table-dark">
             <tr>
-              <th style="width: 50%">Nama</th>
-              <th style="width: 30%">Status</th>
+              <th>No.</th>
+              <th>Nama Peserta</th>
+              <th>Jam Kehadiran</th>
             </tr>
           </thead>
           <tbody>
-            <!-- Data dummy -->
-            <tr>
-              <td>Muhammad Aryan</td>
-              <td><button class="btn btn-success">Hadir</button></td>
-            </tr>
-            <tr>
-              <td>Riska Amelia Putri</td>
-              <td><button class="btn btn-success">Hadir</button></td>
-            </tr>
-            <tr>
-              <td>Ramadhan Adi Nugroho</td>
-              <td><button class="btn btn-success">Hadir</button></td>
-            </tr>
-            <tr>
-              <td>Laura Cyntia</td>
-              <td><button class="btn btn-success">Hadir</button></td>
+            <tr th:each="detailAbsensi, iterStat : ${detailAbsensiList}">
+              <td th:text="${iterStat.index + 1}"></td>
+              <td>
+                <span th:if="${detailAbsensi.user.detailUser  != null}">
+                  <span
+                    th:text="${detailAbsensi.user.detailUser.namaDepan} + ' ' + ${detailAbsensi.user.detailUser.namaBelakang}"
+                  ></span>
+                </span>
+                <span th:if="${detailAbsensi.user.detailUser  == null}">
+                  Data tidak tersedia
+                </span>
+              </td>
+              <td
+                th:text="${detailAbsensi.jam != null ? detailAbsensi.jam : 'Jam tidak tersedia'}"
+              ></td>
             </tr>
           </tbody>
         </table>
-
         <!-- Footer Section -->
         <div class="footer-section bg-light mt-3 p-2 text-center">
           <p class="footer-text mb-0">© 2024 AbsenGo</p>

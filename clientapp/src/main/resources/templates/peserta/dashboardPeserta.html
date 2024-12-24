@@ -19,12 +19,17 @@
       <div class="card p-4 shadow-sm">
         <!-- Header Section -->
         <div class="my-2 d-flex justify-content-between align-items-center">
-          <h3 class="fw-bold">Absensi Peserta, Muhammad Aryan</h3>
+          <h3 class="fw-bold">Absensi Peserta, Ahmad Bilal</h3>
           <p id="current-date" class="text-muted fs-5 mb-2">Tanggal:</p>
         </div>
 
         <!-- Form Absensi -->
-        <form id="absensiForm" class="mt-4">
+        <form
+          id="absensiForm"
+          class="mt-4"
+          action="/absensi/create"
+          method="post"
+        >
           <div class="row">
             <div class="col-md-6 mb-3">
               <label for="jam" class="form-label">Pilih Jam</label>
@@ -38,12 +43,38 @@
             </div>
             <div class="col-md-6 mb-3">
               <label for="keterangan" class="form-label">Keterangan</label>
-              <input
-                type="text"
+              <select
                 id="keterangan"
                 name="keterangan"
+                class="form-select"
+                required
+              >
+                <option value="" disabled selected>Pilih Keterangan</option>
+                <option value="Hadir">Hadir</option>
+                <option value="Izin">Izin</option>
+                <option value="Terlambat">Terlambat</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="tanggal" class="form-label">Tanggal</label>
+              <input
+                type="date"
+                id="tanggal"
+                name="tanggal"
                 class="form-control"
-                placeholder="Masukkan keterangan"
+                required
+              />
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="userid" class="form-label">ID User</label>
+              <input
+                type="text"
+                id="userid"
+                name="userid"
+                class="form-control"
+                placeholder="Masukkan ID User"
                 required
               />
             </div>
@@ -64,32 +95,6 @@
               <th style="width: 55%">Keterangan</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>17/12/2024</td>
-              <td>08:00</td>
-              <td>Hadir</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>18/12/2024</td>
-              <td>08:15</td>
-              <td>Hadir</td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>19/12/2024</td>
-              <td>08:30</td>
-              <td>Hadir</td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>20/12/2024</td>
-              <td>09:00</td>
-              <td>Izin</td>
-            </tr>
-          </tbody>
         </table>
 
         <!-- Footer Section -->
@@ -110,12 +115,19 @@
 
         // Update teks di dalam elemen <h1>
         dateElement.textContent = `Tanggal: ${formattedDate}`;
+
+        // Set the date input to today's date
+        const dateInput = document.getElementById("tanggal");
+        const dateString = today.toISOString().split("T")[0]; // Format YYYY-MM-DD
+        dateInput.value = dateString; // Set the value of the date input
       });
     </script>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+      </script ```html
+    </script>
   </body>
 </html>
