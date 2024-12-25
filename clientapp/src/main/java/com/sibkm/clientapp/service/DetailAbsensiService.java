@@ -31,13 +31,6 @@ public class DetailAbsensiService {
 
     }
 
-    // Get All by User ID
-    public List<DetailAbsensi> getAllByUserId(Long id_user) {
-        return restTemplate.exchange(url + "/user/" + id_user, HttpMethod.GET, null,
-                new ParameterizedTypeReference<List<DetailAbsensi>>() {
-                }).getBody();
-    }
-
     // Get Absensi by ID
     // public DetailAbsensi getById(Long id) {
     // return restTemplate.exchange(url + "/" + id, HttpMethod.GET, null,

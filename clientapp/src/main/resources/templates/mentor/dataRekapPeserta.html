@@ -31,46 +31,39 @@
         </div>
 
         <br />
-        <br />
 
-        <!-- Tabel -->
-        <!-- Tabel -->
-        <table
-          class="table table-bordered table-hover table-striped text-center mt-3"
-        >
+        <table class="table table-bordered table-hover mt-3">
           <thead class="table-dark">
             <tr>
-              <th style="width: 5%">No.</th>
-              <th style="width: 15%">ID User</th>
-              <!-- Kolom untuk ID User -->
-              <th style="width: 20%">Tanggal</th>
-              <th style="width: 20%">Jam</th>
-              <th style="width: 40%">Keterangan</th>
+              <th>No.</th>
+              <th>Username</th>
+              <th>Tanggal</th>
+              <th>Jam</th>
+              <th>Keterangan</th>
             </tr>
           </thead>
           <tbody>
             <tr th:each="detailAbsensi, iterStat : ${rekapList}">
               <td th:text="${iterStat.index + 1}"></td>
               <td
-                th:text="${detailAbsensi.user.id_user != null ? detailAbsensi.user.id_user : 'N/A'}"
+                th:text="${detailAbsensi.user != null ? detailAbsensi.user.username : 'N/A'}"
               ></td>
-              <!-- Menampilkan ID User -->
+              <!-- Menampilkan Username atau N/A -->
               <td
-                th:text="${detailAbsensi.absensi.tanggal != null ? detailAbsensi.absensi.tanggal : 'N/A'}"
+                th:text="${detailAbsensi.absensi != null ? detailAbsensi.absensi.tanggal : 'N/A'}"
               ></td>
-              <!-- Ambil tanggal dari Absensi -->
+              <!-- Menampilkan Tanggal atau N/A -->
               <td
                 th:text="${detailAbsensi.jam != null ? detailAbsensi.jam : 'N/A'}"
               ></td>
-              <!-- Jam dari DetailAbsensi -->
+              <!-- Menampilkan Jam atau N/A -->
               <td
                 th:text="${detailAbsensi.keterangan != null ? detailAbsensi.keterangan : 'N/A'}"
               ></td>
-              <!-- Keterangan dari DetailAbsensi -->
+              <!-- Menampilkan Keterangan atau N/A -->
             </tr>
           </tbody>
         </table>
-
         <!-- Footer Section -->
         <div class="footer-section bg-light mt-3 p-2 text-center">
           <p class="footer-text mb-0">© 2024 AbsenGo</p>
@@ -87,6 +80,10 @@
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
 
     <script>
+      // Inisialisasi DataTables
+      $(document).ready(function () {
+        $(".table").DataTable();
+      });
       // Tanggal Generator
       document.addEventListener("DOMContentLoaded", function () {
         const dateElement = document.getElementById("current-date");

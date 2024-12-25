@@ -29,32 +29,39 @@
         </div>
 
         <!-- Tabel -->
-        <table
-          class="table table-bordered table-hover table-striped text-center mt-3"
-        >
+        <div>
+          <h3>ID User: <span th:text="${id_user}">0</span></h3>
+        </div>
+
+        <table class="table table-bordered table-hover mt-3">
           <thead class="table-dark">
             <tr>
               <th>No.</th>
-              <th>Nama Peserta</th>
-              <th>Jam Kehadiran</th>
+              <th>Username</th>
+              <th>Tanggal</th>
+              <th>Jam</th>
+              <th>Keterangan</th>
             </tr>
           </thead>
           <tbody>
-            <tr th:each="detailAbsensi, iterStat : ${detailAbsensiList}">
+            <tr th:each="detailAbsensi, iterStat : ${rekapList}">
               <td th:text="${iterStat.index + 1}"></td>
-              <td>
-                <span th:if="${detailAbsensi.user.detailUser  != null}">
-                  <span
-                    th:text="${detailAbsensi.user.detailUser.namaDepan} + ' ' + ${detailAbsensi.user.detailUser.namaBelakang}"
-                  ></span>
-                </span>
-                <span th:if="${detailAbsensi.user.detailUser  == null}">
-                  Data tidak tersedia
-                </span>
-              </td>
               <td
-                th:text="${detailAbsensi.jam != null ? detailAbsensi.jam : 'Jam tidak tersedia'}"
+                th:text="${detailAbsensi.user != null ? detailAbsensi.user.username : 'N/A'}"
               ></td>
+              <!-- Menampilkan Username atau N/A -->
+              <td
+                th:text="${detailAbsensi.absensi != null ? detailAbsensi.absensi.tanggal : 'N/A'}"
+              ></td>
+              <!-- Menampilkan Tanggal atau N/A -->
+              <td
+                th:text="${detailAbsensi.jam != null ? detailAbsensi.jam : 'N/A'}"
+              ></td>
+              <!-- Menampilkan Jam atau N/A -->
+              <td
+                th:text="${detailAbsensi.keterangan != null ? detailAbsensi.keterangan : 'N/A'}"
+              ></td>
+              <!-- Menampilkan Keterangan atau N/A -->
             </tr>
           </tbody>
         </table>
@@ -82,11 +89,6 @@
 
         // Update teks di dalam elemen <h1>
         dateElement.textContent = `Tanggal: ${formattedDate}`;
-      });
-
-      // data table
-      $(document).ready(function () {
-        $("#example").DataTable();
       });
     </script>
   </body>

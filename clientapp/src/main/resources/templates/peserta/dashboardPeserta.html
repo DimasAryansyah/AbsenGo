@@ -27,7 +27,7 @@
         <form
           id="absensiForm"
           class="mt-4"
-          action="/absensi/create"
+          th:action="@{/dashboard-peserta/absen}"
           method="post"
         >
           <div class="row">
@@ -102,41 +102,6 @@
         </form> -->
 
         <!-- Tabel -->
-        <table
-          class="table table-bordered table-hover table-striped text-center mt-3"
-        >
-          <thead class="table-dark">
-            <tr>
-              <th style="width: 5%">No.</th>
-              <th style="width: 15%">ID User</th>
-              <!-- Kolom untuk ID User -->
-              <th style="width: 20%">Tanggal</th>
-              <th style="width: 20%">Jam</th>
-              <th style="width: 40%">Keterangan</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr th:each="detailAbsensi, iterStat : ${detailAbsensiList}">
-              <td th:text="${iterStat.index + 1}"></td>
-              <td
-                th:text="${detailAbsensi.user.id_user != null ? detailAbsensi.user.id_user : 'N/A'}"
-              ></td>
-              <!-- Menampilkan ID User -->
-              <td
-                th:text="${detailAbsensi.absensi.tanggal != null ? detailAbsensi.absensi.tanggal : 'N/A'}"
-              ></td>
-              <!-- Ambil tanggal dari Absensi -->
-              <td
-                th:text="${detailAbsensi.jam != null ? detailAbsensi.jam : 'N/A'}"
-              ></td>
-              <!-- Jam dari DetailAbsensi -->
-              <td
-                th:text="${detailAbsensi.keterangan != null ? detailAbsensi.keterangan : 'N/A'}"
-              ></td>
-              <!-- Keterangan dari DetailAbsensi -->
-            </tr>
-          </tbody>
-        </table>
 
         <!-- Footer Section -->
         <div class="footer-section bg-light mt-3 p-2 text-center">

@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.sibkm.clientapp.entity.Agenda;
@@ -27,11 +28,11 @@ public class AgendaController {
     }
 
     // Menampilkan form tambah agenda
-    @GetMapping("/tambah")
-    public String tambahAgenda(Model model) {
-        model.addAttribute("agenda", new Agenda());
-        return "mentor/formAgenda";
-    }
+    // @GetMapping("/tambah")
+    // public String tambahAgenda(Model model) {
+    // model.addAttribute("agenda", new Agenda());
+    // return "mentor/formAgenda";
+    // }
 
     // Menambahkan data agenda
     @PostMapping("/tambah")
@@ -44,11 +45,11 @@ public class AgendaController {
     @GetMapping("/edit/{id}")
     public String editAgenda(@PathVariable Long id, Model model) {
         model.addAttribute("agenda", agendaService.getByid(id));
-        return "mentor/formAgenda"; // Ganti dengan nama template Anda
+        return "mentor/formEditAgenda"; // Ganti dengan nama template Anda
     }
 
     // Mengedit data agenda
-    @PostMapping("/edit/{id}")
+    @PutMapping("/{id}")
     public String editAgenda(@PathVariable Long id, @ModelAttribute Agenda agenda) {
         agendaService.update(id, agenda);
         return "redirect:/kelola-agenda";

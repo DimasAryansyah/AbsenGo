@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- default header name is X-CSRF-TOKEN -->
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+
     <title>Data Agenda</title>
     <!-- Bootstrap CSS -->
     <link
@@ -21,16 +25,19 @@
     <div th:replace="~{components/navbarMentor.html :: navbar}"></div>
     <div class="container mt-4">
       <div class="card p-4 shadow-sm">
-        <h3 class="fw-bold">Data Agenda</h3>
-        <button
-          class="btn btn-success"
-          data-bs-toggle="modal"
-          data-bs-target="#tambahModal"
-        >
-          Tambah Agenda
-        </button>
+        <!-- Header Section -->
+        <div class="my-2 d-flex justify-content-between align-items-center">
+          <h3 class="fw-bold">Data Agenda</h3>
+          <button
+            class="btn btn-success btn-sm"
+            data-bs-toggle="modal"
+            data-bs-target="#tambahModal"
+          >
+            Tambah Agenda
+          </button>
+        </div>
         <table class="table mt-3">
-          <thead>
+          <thead class="table-dark">
             <tr>
               <th>No.</th>
               <th>Judul Agenda</th>
@@ -46,17 +53,11 @@
               <td th:text="${agenda.agenda}"></td>
               <td th:text="${agenda.tahun_ajaran}"></td>
               <td>
-                <button
+                <a
                   class="btn btn-warning"
-                  data-bs-toggle="modal"
-                  data-bs-target="#editModal"
-                  th:data-id="${agenda.id_agenda}"
-                  th:data-judul="${agenda.judul_agenda}"
-                  th:data-agenda="${agenda.agenda}"
-                  th:data-tahun="${agenda.tahun_ajaran}"
+                  th:href="@{/kelola-agenda/edit/{id}(id=${agenda.id_agenda})}"
+                  >Edit</a
                 >
-                  Edit
-                </button>
                 <a
                   th:href="@{/kelola-agenda/delete/{id}(id=${agenda.id_agenda})}"
                   class="btn btn-danger"
@@ -135,68 +136,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Modal Edit Agenda -->
-    <div
-      class="modal fade"
-      id="editModal"
-      tabindex="-1"
-      aria-labelledby="editModalLabel"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="editModalLabel">Edit Agenda</h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            ></button>
-          </div>
-          <div class="modal-body">
-            <form id="editForm" action="#" method="post">
-              <input type="hidden" id="edit_id" name="id_agenda" />
-              <div class="mb-3">
-                <label for="edit_judul_agenda" class="form-label"
-                  >Judul Agenda</label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="edit_judul_agenda"
-                  name="judul_agenda"
-                  required
-                />
-              </div>
-              <div class="mb-3">
-                <label for="edit_agenda" class="form-label">Agenda</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  id="edit_agenda"
-                  name="agenda"
-                  required
-                />
-              </div>
-              <div class="mb-3">
-                <label for="edit_tahun_ajaran" class="form-label"
-                  >Tahun Ajaran</label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="edit_tahun_ajaran"
-                  name="tahun_ajaran"
-                  required
-                />
-              </div>
-              <button type="submit" class="btn btn-primary">Update</button>
-            </form>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- jQuery -->
@@ -207,6 +146,10 @@
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
     <script>
+      // Inisialisasi DataTables
+      $(document).ready(function () {
+        $(".table").DataTable();
+      });
       // Script untuk mengisi data pada modal edit
       const editButtons = document.querySelectorAll(
         '[data-bs-target="#editModal"]'

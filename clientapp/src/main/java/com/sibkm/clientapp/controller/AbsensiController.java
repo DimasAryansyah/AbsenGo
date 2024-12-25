@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
 
@@ -20,6 +21,7 @@ import lombok.AllArgsConstructor;
 
 @Controller
 @AllArgsConstructor
+@RequestMapping("/dashboard-peserta")
 public class AbsensiController {
     @Autowired
     private AbsensiService absensiService;
@@ -27,7 +29,7 @@ public class AbsensiController {
     @Autowired
     private DetailAbsensiService detailAbsensiService;
 
-    @PostMapping("/absensi/create")
+    @PostMapping("/absen")
     public String createAbsensiAndDetailAbsensi(DetailAbsensi detailAbsensi, String tanggal, Long userid) {
         // Set id_user pada detailAbsensi
         detailAbsensi.setId_user(userid); // Pastikan userId diisi dengan ID yang sesuai
@@ -45,12 +47,13 @@ public class AbsensiController {
     }
 
     // Get All Active Peserta
-    @GetMapping("/dashboard-mentor")
-    public String dashboardMentor(Model model) {
-        List<DetailAbsensi> detailAbsensiList = detailAbsensiService.getAll(); // Ambil semua data absensi
-        model.addAttribute("detailAbsensiList", detailAbsensiList);
-        return "mentor/dashboardMentor";
-    }
+    // @GetMapping("/dashboard-mentor")
+    // public String dashboardMentor(Model model) {
+    // List<DetailAbsensi> detailAbsensiList = detailAbsensiService.getAll(); //
+    // Ambil semua data absensi
+    // model.addAttribute("detailAbsensiList", detailAbsensiList);
+    // return "mentor/dashboardMentor";
+    // }
 
     // Menampilkan halaman dashboard peserta tanpa data
     // @GetMapping("/dashboard-peserta")
