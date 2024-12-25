@@ -5,15 +5,17 @@ import com.sibkm.serverapp.entity.Role;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
-
+import java.util.Optional;
 import java.util.List;
 
 @Repository
 public interface RoleRepository extends JpaRepository<Role, Long> {
 
-    @Query("SELECT new com.sibkm.serverapp.DTO.RoleDTO(r.id_role, r.role, " +
-            "(SELECT new com.sibkm.serverapp.DTO.PriviledgeDTO(p.id_priviledge, p.priviledge) " +
-            "FROM Priviledge p WHERE element (p.roles).id_role = r.id_role)) " +
+    Optional<Role> findByRole(String role);
+
+    @Query("SELECT new com.sibkm.serverapp.DTO.RoleDTO(r.id, r.role, " +
+            "(SELECT new com.sibkm.serverapp.DTO.PriviledgeDTO(p.id, p.priviledge) " +
+            "FROM Priviledge p WHERE element (p.roles).id = r.id)) " +
             "FROM Role r")
     List<RoleDTO> findAllRoleDTOs();
 }

@@ -26,7 +26,7 @@ public class AuthController {
     }
 
     @PostMapping("/add-role/{idUser}")
-    @PreAuthorize("hasRole('Mentor')")
+    @PreAuthorize("hasRole('Peserta')")
     public User addRole(@PathVariable Long idUser, @RequestBody Role role) {
         return authService.addRole(idUser, role);
     }

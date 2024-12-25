@@ -6,7 +6,7 @@ import com.sibkm.serverapp.repository.RoleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.util.*;
 
 @Service
 public class RoleService {
@@ -20,6 +20,10 @@ public class RoleService {
     public Role getById(Long id) {
         return roleRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Role with ID " + id + " not found"));
+    }
+
+    public Optional<Role> getByRole(String role) {
+        return roleRepository.findByRole(role);
     }
 
     public Role saveRole(Role role) {
