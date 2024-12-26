@@ -6,13 +6,19 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import com.sibkm.clientapp.helper.SessionManager;
+
 import com.sibkm.clientapp.entity.DetailAbsensi;
+// import org.springframework.web.bind.annotation.RequestParam;
+// import com.sibkm.clientapp.helper.SessionManager;
+// import com.sibkm.clientapp.entity.DetailAbsensi;
 import com.sibkm.clientapp.service.DetailAbsensiService;
 import com.sibkm.clientapp.service.GetIdUserService;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import lombok.extern.slf4j.Slf4j;
 
 @Controller
+@Slf4j
 public class DashboardController {
     @Autowired
     private DetailAbsensiService detailAbsensiService;
@@ -34,10 +40,34 @@ public class DashboardController {
         return "peserta/dashboardPeserta";
     }
 
+    // @GetMapping("/dashboard-mentor")
+    // public String dashboardPeserta(Model model) {
+    // // Ambil rekap data absensi tanpa memerlukan username atau autentikasi
+    // model.addAttribute("rekapList", detailAbsensiService.getAll());
+    // return "mentor/dashboardMentor"; // Kembalikan view
+    // }
+
+    // menampilkan data based on date
+    // Di dalam method controller
     @GetMapping("/dashboard-mentor")
-    public String dashboardPeserta(Model model) {
-        // Ambil rekap data absensi tanpa memerlukan username atau autentikasi
-        model.addAttribute("rekapList", detailAbsensiService.getAll());
+    public String dashboardMentor(Model model) {
+        // Ambil rekap data absensi
+        List<DetailAbsensi> rekapList = detailAbsensiService.getAll();
+
+        // Ambil tanggal saat ini
+        LocalDate today = LocalDate.now();
+        String formattedDate = today.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+
+        // Jika data kosong, kirim list kosong
+        if (rekapList.isEmpty()) {
+            model.addAttribute("message", "Belum ada peserta yang hadir");
+        } else {
+            model.addAttribute("rekapList", rekapList);
+        }
+
+        // Kirim data ke model
+        model.addAttribute("rekapList", rekapList);
+        model.addAttribute("currentDate", formattedDate); // Kirim tanggal ke view
 
         return "mentor/dashboardMentor"; // Kembalikan view
     }

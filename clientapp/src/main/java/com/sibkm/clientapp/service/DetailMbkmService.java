@@ -63,4 +63,24 @@ public class DetailMbkmService {
         // Kirim GET request dengan header otentikasi
         return restTemplate.exchange(url.concat("/" + id), HttpMethod.GET, entity, DetailMbkm.class).getBody();
     }
+
+    // update
+    public DetailMbkm update(Long id, DetailMbkm detailMbkm) {
+        // Siapkan header otentikasi
+        HttpHeaders headers = new HttpHeaders();
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.isAuthenticated()) {
+            // Membuat token otentikasi (Basic token)
+            String token = BasicHeaderHelper.createBasicToken(auth.getName(), auth.getCredentials().toString());
+            headers.add("Authorization", "Basic " + token);
+        }
+
+        // Membuat HttpEntity dengan header otentikasi dan body data
+        HttpEntity<DetailMbkm> request = new HttpEntity<>(detailMbkm, headers);
+
+        // Kirim PUT request dengan header otentikasi
+        return restTemplate
+                .exchange(url.concat("/" + id), HttpMethod.PUT, request, DetailMbkm.class)
+                .getBody();
+    }
 }

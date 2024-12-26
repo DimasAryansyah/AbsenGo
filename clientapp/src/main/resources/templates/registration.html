@@ -29,26 +29,31 @@
                 </div>
 
                 <!-- Form Registration -->
-                <form id="registrationForm">
+                <form
+                  id="registrationForm"
+                  th:action="@{/auth/registration}"
+                  method="POST"
+                  th:object="${registrationRequest}"
+                >
                   <div class="row">
                     <!-- Kolom Kiri (Nama Depan, Nama Belakang, Username, Password) -->
                     <div class="col-md-6">
                       <div class="form-group mb-3">
-                        <label for="nama_depan">Nama Depan</label>
+                        <label for="namaDepan">Nama Depan</label>
                         <input
                           type="text"
-                          id="nama_depan"
-                          name="nama_depan"
+                          id="namaDepan"
+                          name="namaDepan"
                           class="form-control"
                           placeholder="Masukkan nama depan"
                         />
                       </div>
                       <div class="form-group mb-3">
-                        <label for="nama_belakang">Nama Belakang</label>
+                        <label for="namaBelakang">Nama Belakang</label>
                         <input
                           type="text"
-                          id="nama_belakang"
-                          name="nama_belakang"
+                          id="namaBelakang"
+                          name="namaBelakang"
                           class="form-control"
                           placeholder="Masukkan nama belakang"
                         />
@@ -144,7 +149,7 @@
                   <div class="text-center">
                     <span class="text-muted">Sudah Punya akun?</span>
                     <a
-                      href="/login"
+                      href="@{/login}"
                       class="text-primary text-decoration-none ms-1"
                       >Masuk Disini</a
                     >

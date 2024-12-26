@@ -14,6 +14,7 @@
       rel="stylesheet"
     />
   </head>
+
   <body>
     <div class="container mt-5">
       <h2>Edit Data Peserta</h2>
@@ -51,54 +52,8 @@
           />
         </div>
 
-        <div class="mb-3">
-          <label for="jenis" class="form-label">Jenis</label>
-          <select
-            class="form-select"
-            id="jenis"
-            name="jenis"
-            th:value="${detail.jenis}"
-            required
-          >
-            <option value="">Pilih Jenis</option>
-            <option
-              value="Study Independent"
-              th:selected="${detail.jenis == 'Study Independent'}"
-            >
-              Study Independent
-            </option>
-            <option value="Magang" th:selected="${peserta.jenis == 'Magang'}">
-              Magang
-            </option>
-          </select>
-        </div>
-
-        <div class="mb-3">
-          <label for="kampus" class="form-label">Kampus</label>
-          <input
-            type="text"
-            class="form-control"
-            id="kampus"
-            name="kampus"
-            th:value="${detail.kampus}"
-            required
-          />
-        </div>
-
-        <div class="mb-3">
-          <label for="jurusan" class="form-label">Jurusan</label>
-          <input
-            type="text"
-            class="form-control"
-            id="jurusan"
-            name="jurusan"
-            th:value="${detail.jurusan}"
-            required
-          />
-        </div>
-
-        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-        <a href="@{/kelola-agenda}" class="btn btn-secondary">Batal</a>
+        <button type="submit" class="btn btn-success">Simpan Perubahan</button>
+        <button th:href="@{/peserta}" class="btn btn-secondary">Batal</button>
       </form>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

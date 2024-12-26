@@ -36,4 +36,8 @@ public class DetailUserService {
     public void deleteDetailUser(Long id) {
         detailUserRepository.deleteById(id);
     }
+
+    // public List<DetailUser> getDetailUsersWithRoleId2() {
+    // return detailUserRepository.findDetailUsersByRoleId2();
+    // }
 }

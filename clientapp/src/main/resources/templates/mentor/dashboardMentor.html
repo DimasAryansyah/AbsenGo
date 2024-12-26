@@ -29,9 +29,6 @@
         </div>
 
         <!-- Tabel -->
-        <div>
-          <h3>ID User: <span th:text="${id_user}">0</span></h3>
-        </div>
 
         <table class="table table-bordered table-hover mt-3">
           <thead class="table-dark">
@@ -44,27 +41,32 @@
             </tr>
           </thead>
           <tbody>
-            <tr th:each="detailAbsensi, iterStat : ${rekapList}">
+            <tr th:if="${#lists.isEmpty(rekapList)}">
+              <td colspan="5" class="text-center alert alert-info">
+                Tidak ada data absensi untuk tanggal ini.
+              </td>
+            </tr>
+            <tr
+              th:each="detailAbsensi, iterStat : ${rekapList}"
+              th:if="${detailAbsensi.absensi.tanggal == currentDate} and ${detailAbsensi.keterangan == 'Hadir'}"
+            >
               <td th:text="${iterStat.index + 1}"></td>
               <td
                 th:text="${detailAbsensi.user != null ? detailAbsensi.user.username : 'N/A'}"
               ></td>
-              <!-- Menampilkan Username atau N/A -->
               <td
                 th:text="${detailAbsensi.absensi != null ? detailAbsensi.absensi.tanggal : 'N/A'}"
               ></td>
-              <!-- Menampilkan Tanggal atau N/A -->
               <td
                 th:text="${detailAbsensi.jam != null ? detailAbsensi.jam : 'N/A'}"
               ></td>
-              <!-- Menampilkan Jam atau N/A -->
               <td
                 th:text="${detailAbsensi.keterangan != null ? detailAbsensi.keterangan : 'N/A'}"
               ></td>
-              <!-- Menampilkan Keterangan atau N/A -->
             </tr>
           </tbody>
         </table>
+
         <!-- Footer Section -->
         <div class="footer-section bg-light mt-3 p-2 text-center">
           <p class="footer-text mb-0">© 2024 AbsenGo</p>

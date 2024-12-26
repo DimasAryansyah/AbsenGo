@@ -35,7 +35,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr th:each="detail, iterStat : ${detail}">
+          <tr th:each="detail, iterStat : ${detailList}">
             <td th:text="${iterStat.index + 1}"></td>
             <td th:text="${detail.namaDepan}"></td>
             <td th:text="${detail.namaBelakang}"></td>

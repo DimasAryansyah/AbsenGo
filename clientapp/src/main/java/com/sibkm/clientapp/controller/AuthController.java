@@ -1,6 +1,7 @@
 package com.sibkm.clientapp.controller;
 
 import com.sibkm.clientapp.model.request.LoginRequest;
+import com.sibkm.clientapp.model.request.RegistrationRequest;
 import com.sibkm.clientapp.service.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -82,7 +83,7 @@ public class AuthController {
             return "peserta/dashboardPeserta";
         }
 
-        return "redirect:/"; // Redirect ke halaman default jika tidak ada role yang cocok
+        return "redirect:/welcome"; // Redirect ke halaman default jika tidak ada role yang cocok
     }
 
 }

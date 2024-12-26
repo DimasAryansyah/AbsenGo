@@ -21,6 +21,10 @@ public class AppSecurityConfig {
                                                 .permitAll()
                                                 .requestMatchers("/login")
                                                 .permitAll()
+                                                .requestMatchers("/registration")
+                                                .permitAll()
+                                                .requestMatchers("/welcome")
+                                                .permitAll()
                                                 .requestMatchers("/api/detail-absensi")
                                                 .permitAll()
                                                 .requestMatchers("/welcome")
@@ -36,7 +40,6 @@ public class AppSecurityConfig {
                                                 .logoutUrl("/logout")
                                                 .logoutSuccessUrl("/login?logout=true")
                                                 .permitAll());
-
                 return http.build();
         }
 
