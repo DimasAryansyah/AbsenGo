@@ -28,7 +28,6 @@
           <p id="current-date" class="text-muted fs-5 mb-2">Tanggal:</p>
         </div>
 
-        <p>Username: <span th:text="${username}"></span></p>
         <div th:if="${absensiList == null or absensiList.isEmpty()}">
           <p class="alert alert-info">Tidak ada data absensi yang ditemukan.</p>
         </div>

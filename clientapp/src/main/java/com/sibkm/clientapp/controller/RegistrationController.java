@@ -1,27 +1,22 @@
 package com.sibkm.clientapp.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import com.sibkm.clientapp.entity.User;
 import com.sibkm.clientapp.model.request.RegistrationRequest;
+import com.sibkm.clientapp.service.AuthService;
+import com.sibkm.clientapp.service.RegisService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.AllArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 
-@Slf4j
 @Controller
 @AllArgsConstructor
 public class RegistrationController {
+
+    private final RegisService regisService;
 
     @GetMapping("/registration")
     public String registrationForm(Model model) {
@@ -29,11 +24,10 @@ public class RegistrationController {
         return "registration"; // Mengembalikan view untuk form registrasi
     }
 
-    // @PostMapping("/registration")
-    // public String register(RegistrationRequest registrationRequest) {
-    // User newUser = registrationService.register(registrationRequest);
-    // // Redirect ke halaman login atau dashboard setelah registrasi berhasil
-    // return "redirect:/login"; // Atau ke halaman lain sesuai kebutuhan
-    // }
-
+    @PostMapping("/registration")
+    public String register(RegistrationRequest registrationRequest, HttpServletRequest request,
+            HttpServletResponse response) {
+        regisService.registration(registrationRequest); // Panggil service untuk registrasi
+        return "redirect:/login"; // Redirect ke halaman login setelah registrasi berhasil
+    }
 }
