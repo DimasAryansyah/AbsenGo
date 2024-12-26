@@ -150,28 +150,9 @@
       $(document).ready(function () {
         $(".table").DataTable();
       });
-      // Script untuk mengisi data pada modal edit
-      const editButtons = document.querySelectorAll(
-        '[data-bs-target="#editModal"]'
-      );
-      editButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const id = button.getAttribute("data-id");
-          const judul = button.getAttribute("data-judul");
-          const agenda = button.getAttribute("data-agenda");
-          const tahun = button.getAttribute("data-tahun");
+      
 
-          document.getElementById("edit_id").value = id;
-          document.getElementById("edit_judul_agenda").value = judul;
-          document.getElementById("edit_agenda").value = agenda;
-          document.getElementById("edit_tahun_ajaran").value = tahun;
-
-          const formAction = `/kelola-agenda/edit/${id}`;
-          document
-            .getElementById("editForm")
-            .setAttribute("action", formAction);
-        });
-      });
+      
     </script>
   </body>
 </html>

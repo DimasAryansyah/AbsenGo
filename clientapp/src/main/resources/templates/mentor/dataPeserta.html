@@ -49,108 +49,15 @@
               th:text="${detail.detailMbkm != null ? detail.detailMbkm.jurusan : 'N/A'}"
             ></td>
             <td>
-              <button
+              <a
                 class="btn btn-warning"
-                data-bs-toggle="modal"
-                data-bs-target="#editModal"
-                th:data-id="${detail.id_detail_user}"
-                th:data-nama-depan="${detail.namaDepan}"
-                th:data-nama-belakang="${detail.namaBelakang}"
-                th:data-jenis="${detail.detailMbkm != null ? detail.detailMbkm.jenis : ''}"
-                th:data-kampus="${detail.detailMbkm != null ? detail.detailMbkm.kampus : ''}"
-                th:data-jurusan="${detail.detailMbkm != null ? detail.detailMbkm.jurusan : ''}"
+                th:href="@{/peserta/edit/{id}(id=${detail.id_detail_user})}"
+                >Edit</a
               >
-                Edit
-              </button>
             </td>
           </tr>
         </tbody>
       </table>
-    </div>
-
-    <!-- Modal Edit -->
-    <div
-      class="modal fade"
-      id="editModal"
-      tabindex="-1"
-      aria-labelledby="editModalLabel"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="editModalLabel">Edit Peserta</h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            ></button>
-          </div>
-          <div class="modal-body">
-            <form th:action="@{/peserta/edit}" method="post" id="editForm">
-              <input type="hidden" id="edit_id" name="id_detail_user" />
-              <div class="mb-3">
-                <label for="edit_namaDepan" class="form-label"
-                  >Nama Depan</label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="edit_namaDepan"
-                  name="namaDepan"
-                  required
-                />
-              </div>
-              <div class="mb-3">
-                <label for="edit_namaBelakang" class="form-label"
-                  >Nama Belakang</label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="edit_namaBelakang"
-                  name="namaBelakang"
-                  required
-                />
-              </div>
-              <div class="mb-3">
-                <label for="edit_jenis" class="form-label">Jenis</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  id="edit_jenis"
-                  name="jenis"
-                  required
-                />
-              </div>
-              <div class="mb-3">
-                <label for="edit_kampus" class="form-label">Kampus</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  id="edit_kampus"
-                  name="kampus"
-                  required
-                />
-              </div>
-              <div class="mb-3">
-                <label for="edit_jurusan" class="form-label">Jurusan</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  id="edit_jurusan"
-                  name="jurusan"
-                  required
-                />
-              </div>
-              <button type="submit" class="btn btn-primary">
-                Simpan Perubahan
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- jQuery -->
@@ -164,25 +71,6 @@
       // Inisialisasi DataTables
       $(document).ready(function () {
         $(".table").DataTable();
-      });
-      // Script untuk mengisi data ke modal saat tombol edit diklik
-      $("#editModal").on("show.bs.modal", function (event) {
-        var button = $(event.relatedTarget); // Tombol yang memicu modal
-        var id = button.data("id");
-        var namaDepan = button.data("nama-depan");
-        var namaBelakang = button.data("nama-belakang");
-        var jenis = button.data("jenis");
-        var kampus = button.data("kampus");
-        var jurusan = button.data("jurusan");
-
-        // Mengisi data ke dalam form modal
-        var modal = $(this);
-        modal.find("#edit_id").val(id);
-        modal.find("#edit_namaDepan").val(namaDepan);
-        modal.find("#edit_namaBelakang").val(namaBelakang);
-        modal.find("#edit_jenis").val(jenis);
-        modal.find("#edit_kampus").val(kampus);
-        modal.find("#edit_jurusan").val(jurusan);
       });
     </script>
   </body>

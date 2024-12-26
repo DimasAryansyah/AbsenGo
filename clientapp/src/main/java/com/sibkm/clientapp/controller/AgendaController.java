@@ -27,13 +27,6 @@ public class AgendaController {
         return "mentor/dataAgenda"; // Ganti dengan nama template Anda
     }
 
-    // Menampilkan form tambah agenda
-    // @GetMapping("/tambah")
-    // public String tambahAgenda(Model model) {
-    // model.addAttribute("agenda", new Agenda());
-    // return "mentor/formAgenda";
-    // }
-
     // Menambahkan data agenda
     @PostMapping("/tambah")
     public String tambahAgenda(@ModelAttribute Agenda agenda) {
@@ -49,10 +42,10 @@ public class AgendaController {
     }
 
     // Mengedit data agenda
-    @PutMapping("/{id}")
-    public String editAgenda(@PathVariable Long id, @ModelAttribute Agenda agenda) {
-        agendaService.update(id, agenda);
-        return "redirect:/kelola-agenda";
+    @PutMapping("/edit/{id}")
+    public String updateAgenda(@PathVariable Long id, @ModelAttribute Agenda agenda) {
+        agendaService.update(id, agenda); // Mengupdate agenda di database
+        return "redirect:/kelola-agenda"; // Redirect ke halaman setelah update
     }
 
     // Menghapus data agenda

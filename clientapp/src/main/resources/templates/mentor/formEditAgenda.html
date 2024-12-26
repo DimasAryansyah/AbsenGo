@@ -19,9 +19,14 @@
       <h2>Edit Agenda</h2>
       <form
         th:action="@{/kelola-agenda/edit/{id}(id=${agenda.id_agenda})}"
-        method="PUT"
+        method="post"
         th:object="${agenda}"
       >
+        <input type="hidden" name="_method" value="PUT" />
+        <!-- Ini untuk mengirim PUT request -->
+        <input type="hidden" name="_csrf" th:value="${_csrf.token}" />
+        <!-- CSRF Token -->
+
         <div class="mb-3">
           <label for="judul_agenda" class="form-label">Judul Agenda</label>
           <input
@@ -53,7 +58,7 @@
           />
         </div>
         <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-        <a href="/kelola-agenda" class="btn btn-secondary">Batal</a>
+        <a href="@{/kelola-agenda}" class="btn btn-secondary">Batal</a>
       </form>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

@@ -10,37 +10,35 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.sibkm.clientapp.helper.SessionManager;
 import com.sibkm.clientapp.entity.DetailAbsensi;
 import com.sibkm.clientapp.service.DetailAbsensiService;
+import com.sibkm.clientapp.service.GetIdUserService;
 
 @Controller
 public class DashboardController {
     @Autowired
     private DetailAbsensiService detailAbsensiService;
 
-    // @Autowired
-    // private SessionManager sessionManager; // Deklarasikan SessionManager
-
-    // // @GetMapping("/dashboard-peserta")
-    // // public String dashboardPeserta(Model model, @RequestParam Long idUser) {
-    // // // Ambil data DetailAbsensi berdasarkan id_user
-    // // List<DetailAbsensi> detailAbsensiList =
-    // // detailAbsensiService.getAllByUserId(idUser);
-    // // model.addAttribute("detailAbsensiList", detailAbsensiList);
-    // // return "peserta/dashboardPeserta"; // Ganti dengan nama template Anda
-    // // }
+    @Autowired
+    private GetIdUserService getIdUserService;
 
     @GetMapping("/dashboard-peserta")
     public String dashboardPeserta(Model model, Principal principal) {
         // Ambil username dari Principal
         String username = principal.getName();
 
-        // Tambahkan username ke model
+        // Ambil id_user dari service
+        Long idUser = getIdUserService.getIdByUsername(username);
+
+        // Kirimkan data ke view
         model.addAttribute("username", username);
+        model.addAttribute("id_user", idUser);
         return "peserta/dashboardPeserta";
     }
 
     @GetMapping("/dashboard-mentor")
     public String dashboardPeserta(Model model) {
+        // Ambil rekap data absensi tanpa memerlukan username atau autentikasi
         model.addAttribute("rekapList", detailAbsensiService.getAll());
+
         return "mentor/dashboardMentor"; // Kembalikan view
     }
 

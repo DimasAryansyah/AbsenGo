@@ -29,24 +29,34 @@
         </div>
 
         <p>Username: <span th:text="${username}"></span></p>
+        <div th:if="${absensiList == null or absensiList.isEmpty()}">
+          <p class="alert alert-info">Tidak ada data absensi yang ditemukan.</p>
+        </div>
 
         <!-- Tabel untuk menampilkan data absensi -->
         <table class="table mt-3">
           <thead class="table-dark">
             <tr>
-              <th>ID</th>
               <th>Tanggal</th>
               <th>Jam</th>
               <th>Keterangan</th>
             </tr>
           </thead>
           <tbody>
-            <!-- Iterasi melalui list absensi yang diteruskan dari controller -->
             <tr th:each="detail : ${absensiList}">
-              <td th:text="${detail.id_absensi}"></td>
-              <td th:text="${detail.absensi.tanggal}"></td>
-              <td th:text="${detail.jam}"></td>
-              <td th:text="${detail.keterangan}"></td>
+              <td
+                th:text="${detail.absensi.tanggal != null ? detail.absensi.tanggal : ''}"
+              ></td>
+              <td th:text="${detail.jam != null ? detail.jam : ''}"></td>
+              <td
+                th:text="${detail.keterangan != null ? detail.keterangan : ''}"
+              ></td>
+            </tr>
+            <!-- Jika absensiList kosong, tampilkan pesan -->
+            <tr th:if="${absensiList == null or absensiList.isEmpty()}">
+              <td colspan="3" style="text-align: center">
+                Tidak ada data absensi
+              </td>
             </tr>
           </tbody>
         </table>

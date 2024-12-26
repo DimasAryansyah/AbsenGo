@@ -5,10 +5,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import com.sibkm.clientapp.entity.DetailUser;
+import com.sibkm.clientapp.helper.BasicHeaderHelper;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -22,24 +26,38 @@ public class DetailUserService {
     @Autowired
     private RestTemplate restTemplate;
 
-    // @Autowired
-    // private DetailMbkmService detailMbkmService;
+    private HttpHeaders createAuthHeaders() {
+        HttpHeaders headers = new HttpHeaders();
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.isAuthenticated()) {
+            String token = BasicHeaderHelper.createBasicToken(auth.getName(), auth.getCredentials().toString());
+            headers.add("Authorization", "Basic " + token);
+        }
+        return headers;
+    }
+
     // Get All
     public List<DetailUser> getAll() {
-        return restTemplate.exchange(url, HttpMethod.GET, null, new ParameterizedTypeReference<List<DetailUser>>() {
+        HttpHeaders headers = createAuthHeaders();
+        HttpEntity<String> entity = new HttpEntity<>(headers);
+
+        return restTemplate.exchange(url, HttpMethod.GET, entity, new ParameterizedTypeReference<List<DetailUser>>() {
         }).getBody();
     }
 
     // Get By Id
     public DetailUser getByid(Long id) {
-        return restTemplate.exchange(url.concat("/" + id), HttpMethod.GET, null, DetailUser.class).getBody();
+        HttpHeaders headers = createAuthHeaders();
+        HttpEntity<String> entity = new HttpEntity<>(headers);
+
+        return restTemplate.exchange(url.concat("/" + id), HttpMethod.GET, entity, DetailUser.class).getBody();
     }
 
-    // update
+    // Update
     public DetailUser update(Long id, DetailUser detailUser) {
-        HttpEntity<DetailUser> request = new HttpEntity<DetailUser>(detailUser);
-        return restTemplate
-                .exchange(url.concat("/" + id), HttpMethod.PUT, request, DetailUser.class)
-                .getBody();
+        HttpHeaders headers = createAuthHeaders();
+        HttpEntity<DetailUser> request = new HttpEntity<>(detailUser, headers);
+
+        return restTemplate.exchange(url.concat("/" + id), HttpMethod.PUT, request, DetailUser.class).getBody();
     }
 }

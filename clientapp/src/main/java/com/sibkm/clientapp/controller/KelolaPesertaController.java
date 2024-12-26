@@ -21,8 +21,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 @RequestMapping("/peserta")
 public class KelolaPesertaController {
     private DetailUserService detailUserService;
-    // private DetailMbkmService detailMbkmService;
-    // private BidangService bidangService;
 
     // Menampilkan semua data peserta
     @GetMapping
@@ -31,10 +29,17 @@ public class KelolaPesertaController {
         return "mentor/dataPeserta";
     }
 
-    // Mengedit data agenda
-    @PostMapping("/edit/{id}")
-    public String editPeserta(@PathVariable Long id, @ModelAttribute DetailUser detailUser) {
-        detailUserService.update(id, detailUser);
-        return "redirect:/peserta";
+    // Menampilkan form edir data agenda
+    @GetMapping("/edit/{id}")
+    public String editPeserta(@PathVariable Long id, Model model) {
+        model.addAttribute("detail", detailUserService.getByid(id));
+        return "mentor/formEditAgenda";
+    }
+
+    // Mengedit data peserta
+    @PutMapping("/edit/{id}")
+    public String updatePeserta(@PathVariable Long id, @ModelAttribute DetailUser detailUser) {
+        detailUserService.update(id, detailUser); // Mengupdate detailUser di database
+        return "redirect:/peserta"; // Redirect ke halaman setelah update
     }
 }

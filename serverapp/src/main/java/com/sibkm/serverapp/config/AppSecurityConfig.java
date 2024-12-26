@@ -37,6 +37,8 @@ public class AppSecurityConfig {
                         .permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/login")
                         .permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/detail-absensi")
+                        .permitAll()
                         .requestMatchers(HttpMethod.GET, "/profile/{userId}")
                         .hasRole("PESERTA")
                         .requestMatchers(HttpMethod.GET, "/absensi/{userId}")

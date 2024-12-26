@@ -12,34 +12,36 @@ import org.springframework.security.web.context.SecurityContextRepository;
 @EnableWebSecurity
 public class AppSecurityConfig {
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
-            throws Exception {
-        http
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/css/**", "/js/**", "/images/**")
-                        .permitAll()
-                        .requestMatchers("/login")
-                        .permitAll()
-                        .requestMatchers("/welcome")
-                        .permitAll()
-                        .anyRequest()
-                        .authenticated())
-                .formLogin(login -> login
-                        .loginPage("/auth/login")
-                        .defaultSuccessUrl("/dashboard-peserta", true)
-                        .failureUrl("/login?error=true")
-                        .permitAll())
-                .logout(logout -> logout
-                        .logoutUrl("/logout")
-                        .logoutSuccessUrl("/login?logout=true")
-                        .permitAll());
+        @Bean
+        public SecurityFilterChain securityFilterChain(HttpSecurity http)
+                        throws Exception {
+                http
+                                .authorizeHttpRequests(auth -> auth
+                                                .requestMatchers("/css/**", "/js/**", "/images/**")
+                                                .permitAll()
+                                                .requestMatchers("/login")
+                                                .permitAll()
+                                                .requestMatchers("/api/detail-absensi")
+                                                .permitAll()
+                                                .requestMatchers("/welcome")
+                                                .permitAll()
+                                                .anyRequest()
+                                                .authenticated())
+                                .formLogin(login -> login
+                                                .loginPage("/auth/login")
+                                                .defaultSuccessUrl("/dashboard-peserta", true)
+                                                .failureUrl("/login?error=true")
+                                                .permitAll())
+                                .logout(logout -> logout
+                                                .logoutUrl("/logout")
+                                                .logoutSuccessUrl("/login?logout=true")
+                                                .permitAll());
 
-        return http.build();
-    }
+                return http.build();
+        }
 
-    @Bean
-    public SecurityContextRepository securityContextRepository() {
-        return new HttpSessionSecurityContextRepository();
-    }
+        @Bean
+        public SecurityContextRepository securityContextRepository() {
+                return new HttpSessionSecurityContextRepository();
+        }
 }

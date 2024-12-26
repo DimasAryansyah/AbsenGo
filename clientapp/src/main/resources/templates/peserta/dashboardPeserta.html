@@ -25,12 +25,14 @@
           <p id="current-date" class="text-muted fs-5 mb-2">Tanggal:</p>
         </div>
 
+        <p>User ID:<span th:text="${id_user}"></p>
+
         <!-- Form Absensi -->
         <form
           id="absensiForm"
           class="mt-4"
           th:action="@{/dashboard-peserta/absen}"
-          method="post"
+          method="POST"
         >
           <div class="row">
             <div class="col-md-6 mb-3">
@@ -71,40 +73,21 @@
               />
             </div>
             <div class="col-md-6 mb-3">
-              <label for="userid" class="form-label">ID User</label>
+              <label for="id_user" class="form-label">ID User</label>
               <input
                 type="text"
-                id="userid"
-                name="userid"
+                id="id_user"
+                name="id_user"
                 class="form-control"
-                placeholder="Masukkan ID User"
-                required
+                th:value="${id_user}"
+                readonly
               />
             </div>
           </div>
           <button type="submit" class="btn btn-success">Simpan Absensi</button>
         </form>
 
-        <!-- Tabel Rekap Kehadiran -->
-        <h4 class="mt-4">Rekap Kehadiran</h4>
-        <!-- Form untuk Input ID User -->
-        <!-- <form th:action="@{/dashboard-peserta/data}" method="get" class="mb-3">
-          <div class="input-group">
-            <input
-              type="number"
-              name="idUser "
-              class="form-control"
-              placeholder="Masukkan ID User"
-              required
-            />
-            <button type="submit" class="btn btn-primary">
-              Tampilkan Rekap
-            </button>
-          </div>
-        </form> -->
-
-        <!-- Tabel -->
-
+        
         <!-- Footer Section -->
         <div class="footer-section bg-light mt-3 p-2 text-center">
           <p class="footer-text mb-0">© 2024 AbsenGo</p>

@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 //import org.springframework.web.bind.annotation.PathVariable;
 import java.security.Principal;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.sibkm.clientapp.entity.DetailAbsensi;
@@ -39,19 +40,19 @@ public class PesertaController {
 
     @GetMapping("/rekap")
     public String getMyRekap(Model model, Principal principal) {
-        // Ambil username dari Principal
         String username = principal.getName();
-
-        // Tambahkan username ke model
         model.addAttribute("username", username);
 
         // Ambil data absensi berdasarkan username
         List<DetailAbsensi> absensiList = kustomDetailAbsensi.getAll(username);
 
-        // Kirim data absensi ke model
-        model.addAttribute("absensiList", absensiList);
+        // Jika data kosong, kirim list kosong
+        if (absensiList.isEmpty()) {
+            model.addAttribute("message", "Data absensi tidak ditemukan.");
+        } else {
+            model.addAttribute("absensiList", absensiList);
+        }
 
-        // Kembalikan ke view 'peserta/rekap'
         return "peserta/rekap";
     }
 

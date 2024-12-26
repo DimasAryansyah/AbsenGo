@@ -123,4 +123,13 @@ public class UserController {
     public List<DetailAbsensi> getAbsensiRekap(@PathVariable Long userId) {
         return userService.getAbsensiRekap(userId);
     }
+
+    @GetMapping("/id-by-username")
+    public ResponseEntity<Long> getIdByUsername(@RequestParam String username) {
+        Long userId = userService.findIdByUsername(username);
+        if (userId != null) {
+            return ResponseEntity.ok(userId);
+        }
+        return ResponseEntity.notFound().build(); // Kembalikan 404 jika user tidak ditemukan
+    }
 }
