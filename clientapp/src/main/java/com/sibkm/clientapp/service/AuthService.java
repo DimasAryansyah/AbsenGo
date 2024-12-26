@@ -35,7 +35,6 @@ public class AuthService {
     @Autowired
     private SecurityContextRepository securityContextRepository;
 
-    // Tambahkan SessionManager sebagai dependency
     @Autowired
     private SessionManager sessionManager;
 
@@ -44,129 +43,81 @@ public class AuthService {
             HttpServletRequest request,
             HttpServletResponse response) {
         try {
-            // 1. Consume endpoint dari backend
+            // 1. Konsumsi endpoint login di backend
             ResponseEntity<LoginResponse> res = restTemplate.exchange(
                     url,
                     HttpMethod.POST,
-                    new HttpEntity<LoginRequest>(loginRequest),
+                    new HttpEntity<>(loginRequest),
                     LoginResponse.class);
 
-            // 2. Check condition for login
+            // 2. Cek status respons
             if (res.getStatusCode() == HttpStatus.OK) {
-                // 3. Set principle
-                setPrinciple(res.getBody(), loginRequest.getPassword());
+                LoginResponse loginResponse = res.getBody();
 
-                // 4. Save principle
-                saveSecurityContext(request, response);
+                if (loginResponse != null) {
+                    // 3. Set prinsip dan otentikasi
+                    setPrinciple(loginResponse, loginRequest.getPassword());
 
-                // 5. Check principle
-                Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-                log.info("Name: {}", auth.getName());
+                    // 4. Simpan SecurityContext ke sesi
+                    saveSecurityContext(request, response);
 
-                // 6. Ambil id_user dan simpan di SessionManager
-                Long id_user = res.getBody().getId_user();
-                sessionManager.setId_user(id_user); // Simpan id_user di SessionManager
+                    // 5. Simpan `id_user` ke SessionManager
+                    sessionManager.setId_user(loginResponse.getId_user());
+                    log.info("User ID {} saved in session.", loginResponse.getId_user());
 
-                // 7. Redirect berdasarkan role
-                List<String> authorities = res.getBody().getAuthorities();
-                if (authorities.contains("ROLE_MENTOR")) {
-                    response.sendRedirect("/dashboard-mentor");
-                } else if (authorities.contains("ROLE_PESERTA")) {
-                    response.sendRedirect("/dashboard-peserta");
+                    // 6. Redirect berdasarkan peran pengguna
+                    List<String> authorities = loginResponse.getAuthorities();
+                    if (authorities.contains("ROLE_MENTOR")) {
+                        response.sendRedirect("/dashboard-mentor");
+                    } else if (authorities.contains("ROLE_PESERTA")) {
+                        response.sendRedirect("/dashboard-peserta");
+                    }
+
+                    return true; // Login berhasil
                 }
-
-                return true; // Login berhasil
             } else {
-                log.info("Login failed: {}", res.getStatusCode());
+                log.warn("Login failed with status: {}", res.getStatusCode());
             }
         } catch (Exception e) {
-            log.warn("Error message: {}", e.getMessage());
+            log.error("Login error: {}", e.getMessage(), e);
             return false;
         }
+
         return false; // Login gagal
     }
 
-    // public Boolean login(
-    // LoginRequest loginRequest,
-    // HttpServletRequest request,
-    // HttpServletResponse response) {
-    // try {
-    // // 1. Consume endpoint dari backend
-    // ResponseEntity<LoginResponse> res = restTemplate.exchange(
-    // url,
-    // HttpMethod.POST,
-    // new HttpEntity<LoginRequest>(loginRequest),
-    // LoginResponse.class);
-
-    // // 2. Check condition for login
-    // if (res.getStatusCode() == HttpStatus.OK) {
-    // // 3. Set principle
-    // setPrinciple(res.getBody(), loginRequest.getPassword());
-
-    // // 4. Save principle
-    // saveSecurityContext(request, response);
-
-    // // 5. Check principle
-    // Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-    // log.info("Name: {}", auth.getName());
-
-    // // 6. Ambil id_user dan simpan di session
-    // Long userId = res.getBody().getId_user();
-    // request.getSession().setAttribute("userId", userId); // Simpan id_user di
-    // session
-
-    // // 7. Redirect berdasarkan role
-    // List<String> authorities = res.getBody().getAuthorities();
-    // if (authorities.contains("ROLE_MENTOR")) {
-    // response.sendRedirect("/dashboard-mentor");
-    // } else if (authorities.contains("ROLE_PESERTA")) {
-    // response.sendRedirect("/dashboard-peserta");
-    // }
-
-    // return true; // Login berhasil
-    // } else {
-    // log.info("Login failed: {}", res.getStatusCode());
-    // }
-    // } catch (Exception e) {
-    // log.warn("Error message: {}", e.getMessage());
-    // return false;
-    // }
-    // return false; // Login gagal
-    // }
-
-    public void setPrinciple(LoginResponse response, String password) {
-        // ? get principle
+    private void setPrinciple(LoginResponse response, String password) {
+        // Dapatkan otoritas (roles)
         List<SimpleGrantedAuthority> authorities = response
                 .getAuthorities()
                 .stream()
-                .map(authority -> new SimpleGrantedAuthority(authority))
+                .map(SimpleGrantedAuthority::new)
                 .toList();
 
-        // ? create authentication token
+        // Buat token otentikasi
         UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(
                 response.getUsername(),
                 password,
                 authorities);
 
-        // ? set principle
+        // Set otentikasi ke SecurityContext
         SecurityContextHolder.getContext().setAuthentication(token);
 
         log.info(
-                "username: {}, password: {}, authorities: {}",
+                "Authentication set for username: {}, authorities: {}",
                 response.getUsername(),
-                password,
                 authorities);
     }
 
     private void saveSecurityContext(
             HttpServletRequest request,
             HttpServletResponse response) {
-        // ? inisialisasi SecurityContext
+        // Inisialisasi SecurityContext
         SecurityContext context = SecurityContextHolder.getContext();
 
-        // ? save context
+        // Simpan SecurityContext ke sesi
         securityContextRepository.saveContext(context, request, response);
 
-        log.info("Security context saved successfully in the session...");
+        log.info("Security context successfully saved in session.");
     }
 }

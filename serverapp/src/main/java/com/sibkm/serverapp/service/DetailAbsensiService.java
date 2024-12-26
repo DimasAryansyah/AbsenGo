@@ -17,14 +17,12 @@ public class DetailAbsensiService {
         return detailAbsensiRepository.findAll();
     }
 
-    // Metode untuk mendapatkan semua DetailAbsensi berdasarkan id_user
-    // public List<DetailAbsensi> getAllByUserId(Long id_user) {
-    // return detailAbsensiRepository.findByUserId(id_user); // Pastikan repository
-    // memiliki metode ini
-    // }
-
     public Optional<DetailAbsensi> getDetailAbsensiById(Long id) {
         return detailAbsensiRepository.findById(id);
+    }
+
+    public List<DetailAbsensi> getDetailAbsensiByUsername(String username) {
+        return detailAbsensiRepository.findByUsername(username);
     }
 
     public DetailAbsensi saveDetailAbsensi(DetailAbsensi detailAbsensi) {

@@ -5,6 +5,7 @@ import com.sibkm.serverapp.entity.*;
 import com.sibkm.serverapp.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -109,5 +110,17 @@ public class UserController {
         } else {
             return ResponseEntity.notFound().build();
         }
+    }
+
+    @GetMapping("/profile/{userId}")
+    @PreAuthorize("hasRole('ROLE_PESERTA')")
+    public User getUserProfile(@PathVariable Long userId) {
+        return userService.getUserProfile(userId);
+    }
+
+    @GetMapping("/absensi/{userId}")
+    @PreAuthorize("hasRole('ROLE_PESERTA')")
+    public List<DetailAbsensi> getAbsensiRekap(@PathVariable Long userId) {
+        return userService.getAbsensiRekap(userId);
     }
 }

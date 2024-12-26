@@ -46,6 +46,10 @@ public class AuthService {
 
     public User registration(RegistrationRequest registrationRequest) {
 
+        if (userRepository.existsByUsername(registrationRequest.getUsername())) {
+            throw new IllegalArgumentException("Username already exists");
+        }
+
         User user = new User();
         DetailUser detailUser = new DetailUser();
         DetailMbkm detailMbkm = new DetailMbkm();
@@ -58,13 +62,18 @@ public class AuthService {
 
         user.setPassword(passwordEncoder.encode(registrationRequest.getPassword()));
 
-        detailUserRepository.save(detailUser);
-        detailMbkmRepository.save(detailMbkm);
         bidangRepository.save(bidang);
 
-        Role role = roleService.getById(1L);
+        detailMbkm.setBidang(bidang);
+        detailMbkmRepository.save(detailMbkm);
+
+        detailUser.setDetailMbkm(detailMbkm);
+        detailUserRepository.save(detailUser);
+
+        Role pesertaRole = roleService.getByRole("Peserta")
+                .orElseThrow(() -> new IllegalArgumentException("Default role 'Peserta' not found"));
         Set<Role> roles = new HashSet<>();
-        roles.add(role);
+        roles.add(pesertaRole);
         user.setRole(roles);
 
         user.setDetailUser(detailUser);
@@ -91,8 +100,7 @@ public class AuthService {
         UserDetails userDetails = appUserDetailService.loadUserByUsername(loginRequest.getUsername());
 
         User user = userRepository
-                .findByUsernameOrEmail(loginRequest.getUsername(),
-                        loginRequest.getUsername())
+                .findByUsernameOrEmail(loginRequest.getUsername(), loginRequest.getUsername())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         List<String> authorities = userDetails.getAuthorities().stream()
@@ -108,39 +116,30 @@ public class AuthService {
     }
 
     public User addRole(Long userId, Role role) {
-
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-
-        Set<Role> roles = user.getRole();
-        if (roles == null) {
-            roles = new HashSet<>();
-        }
-
-        roles.add(role);
-
-        user.setRole(roles);
-
-        return userRepository.save(user);
+        return updateUserRoles(userId, Collections.singleton(role), false);
     }
 
     public User updateRole(Long userId, Long roleId) {
+        Role role = roleService.getById(roleId);
+        return updateUserRoles(userId, Collections.singleton(role), true);
+    }
 
+    private User updateUserRoles(Long userId, Set<Role> newRoles, boolean replaceExisting) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
-
-        Role role = roleService.getById(roleId);
 
         Set<Role> roles = user.getRole();
         if (roles == null) {
             roles = new HashSet<>();
         }
 
-        roles.add(role);
+        if (replaceExisting) {
+            roles.clear();
+        }
 
+        roles.addAll(newRoles);
         user.setRole(roles);
 
         return userRepository.save(user);
     }
-
 }

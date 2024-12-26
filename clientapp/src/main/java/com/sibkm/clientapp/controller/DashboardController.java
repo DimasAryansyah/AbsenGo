@@ -1,7 +1,7 @@
 package com.sibkm.clientapp.controller;
 
+import java.security.Principal;
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -29,7 +29,12 @@ public class DashboardController {
     // // }
 
     @GetMapping("/dashboard-peserta")
-    public String dashboardPeserta() {
+    public String dashboardPeserta(Model model, Principal principal) {
+        // Ambil username dari Principal
+        String username = principal.getName();
+
+        // Tambahkan username ke model
+        model.addAttribute("username", username);
         return "peserta/dashboardPeserta";
     }
 

@@ -21,7 +21,7 @@ import org.springframework.security.web.context.SecurityContextRepository;
 @Configuration
 @EnableWebSecurity
 @AllArgsConstructor
-// @EnableMethodSecurity(prePostEnabled = true)
+@EnableMethodSecurity(prePostEnabled = true)
 public class AppSecurityConfig {
 
     private AppUserDetailService appUserDetailService;
@@ -37,8 +37,12 @@ public class AppSecurityConfig {
                         .permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/login")
                         .permitAll()
+                        .requestMatchers(HttpMethod.GET, "/profile/{userId}")
+                        .hasRole("PESERTA")
+                        .requestMatchers(HttpMethod.GET, "/absensi/{userId}")
+                        .hasRole("PESERTA")
                         .anyRequest()
-                        .permitAll())
+                        .authenticated())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.ALWAYS))
                 .userDetailsService(appUserDetailService)
                 .httpBasic(Customizer.withDefaults());

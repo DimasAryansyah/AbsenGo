@@ -22,8 +22,7 @@ public class AppUserDetail implements UserDetails {
         if (roles != null) {
             for (Role role : roles) {
 
-                authorities.add(new SimpleGrantedAuthority("ROLE_" +
-                        role.getRole().toUpperCase()));
+                authorities.add(new SimpleGrantedAuthority("ROLE_" + role.getRole().toUpperCase()));
 
                 role.getPriviledges().forEach(priviledge -> {
                     String priviledgeName = priviledge.getPriviledge().toUpperCase();

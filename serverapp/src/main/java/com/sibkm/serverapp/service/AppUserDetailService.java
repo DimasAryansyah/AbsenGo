@@ -20,7 +20,7 @@ public class AppUserDetailService implements UserDetailsService {
             throws UsernameNotFoundException {
         User user = userRepository
                 .findByUsernameOrEmail(username, username)
-                .orElseThrow(() -> new UsernameNotFoundException("Username or Email notfound!!!"));
+                .orElseThrow(() -> new UsernameNotFoundException("Username or Email not found!!!"));
 
         return new AppUserDetail(user);
     }

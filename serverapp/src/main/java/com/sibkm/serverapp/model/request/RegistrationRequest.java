@@ -17,5 +17,5 @@ public class RegistrationRequest {
     private String jenis;
     private String kampus;
     private String jurusan;
-    private String namaBidang;
+    private String nama_bidang;
 }

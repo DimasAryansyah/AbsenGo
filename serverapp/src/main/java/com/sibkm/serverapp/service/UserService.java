@@ -1,7 +1,9 @@
 package com.sibkm.serverapp.service;
 
+import com.sibkm.serverapp.entity.DetailAbsensi;
 import com.sibkm.serverapp.entity.Role;
 import com.sibkm.serverapp.entity.User;
+import com.sibkm.serverapp.repository.DetailAbsensiRepository;
 import com.sibkm.serverapp.repository.RoleRepository;
 import com.sibkm.serverapp.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -20,6 +21,9 @@ public class UserService {
 
     @Autowired
     private RoleRepository roleRepository;
+
+    @Autowired
+    private DetailAbsensiRepository detailAbsensiRepository;
 
     @Transactional
     public List<User> getAllUsers() {
@@ -46,6 +50,17 @@ public class UserService {
         user.setRole(role);
 
         return userRepository.save(user);
+    }
+
+    @Transactional
+    public User getUserProfile(Long userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+    }
+
+    @Transactional
+    public List<DetailAbsensi> getAbsensiRekap(Long userId) {
+        return detailAbsensiRepository.findByUserId(userId);
     }
 
     @Transactional
