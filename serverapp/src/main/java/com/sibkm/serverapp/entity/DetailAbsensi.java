@@ -18,7 +18,7 @@ public class DetailAbsensi {
     private String jam;
 
     @ManyToOne
-    @JoinColumn(name = "id_user", referencedColumnName = "id_user")
+    @JoinColumn(name = "id_user",  nullable = false)
     private User user;
 
     // Menggunakan insertable=false dan updatable=false untuk menghindari duplikasi
