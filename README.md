@@ -29,7 +29,7 @@ _(silahkan edit sesuai kebutuhan, ex:)_
 - [Use Case](https://drive.google.com/file/d/1zIGKOvjZKvxrTup9D5ApulIok7iloVyd/view?usp=sharing)
 - [Entity Relational Diagram](https://drive.google.com/file/d/1zIGKOvjZKvxrTup9D5ApulIok7iloVyd/view?usp=sharing)
 - [Data Dummy](https://docs.google.com/spreadsheets/d/1eq7CW8oiY0SZzhbZtrlmZClvPrYGjAeC6JC4h_xBkmQ/edit?usp=sharing)
-- [Progress of Project](#)
+- [Progress of Project](https://docs.google.com/spreadsheets/d/1yPm0TPTa2KZ8ao2ACNzmOdjj25tqm2kBUcpEyIs6-dk/edit?usp=sharing)
 
 ---
 
