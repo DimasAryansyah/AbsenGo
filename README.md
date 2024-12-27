@@ -35,7 +35,32 @@ _(silahkan edit sesuai kebutuhan, ex:)_
 
 ### **`Screenshot:`**
 
-- Dashboard (Example)
+- Welcome Page
+  ![image](https://github.com/user-attachments/assets/e4e537c7-e723-4f16-b3f1-3220b5090a92)
+
+- Login
+  ![image](https://github.com/user-attachments/assets/46093a7e-45db-4664-a6e9-3e77113de363)
+
+- Registration
+  ![image](https://github.com/user-attachments/assets/d7d5e0b4-9a12-4120-9e78-5eb04769542f)
+
+- Dashboard Peserta
+  ![image](https://github.com/user-attachments/assets/5aa76e7d-13fe-40b2-8541-c783dde9f388)
+
+- Menu: Rekap (Peserta)
+  ![image](https://github.com/user-attachments/assets/c70ba74b-dae4-4cdc-8b86-5f4db4a4019b)
+
+- Menu: Profil (Peserta)
+  ![image](https://github.com/user-attachments/assets/dfd689c8-1a6f-43fa-8ebc-a2aaf7636e91)
+
+  Edit Profil
+  ![image](https://github.com/user-attachments/assets/ac99ffc5-07a0-427f-ba3d-80b0ee08b41a)
+
+
+- Menu: Agenda (Peserta)
+  ![image](https://github.com/user-attachments/assets/f04f8b02-c97b-4974-80ef-89a2b6242558)
+
+- Dashboard Mentor
 
 ---
 
