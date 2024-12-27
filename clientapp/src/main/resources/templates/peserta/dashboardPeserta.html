@@ -25,8 +25,6 @@
           <p id="current-date" class="text-muted fs-5 mb-2">Tanggal:</p>
         </div>
 
-        <p>User ID:<span th:text="${id_user}"></p>
-
         <!-- Form Absensi -->
         <form
           id="absensiForm"
@@ -72,15 +70,21 @@
                 required
               />
             </div>
-            <div class="col-md-6 mb-3">
+            <div class="col-md-6 mb-3" style="visibility: hidden">
               <label for="id_user" class="form-label">ID User</label>
-              <input type="text" id="id_user" name="id_user" class="form-control" th:value="${id_user}" readonly />
+              <input
+                type="text"
+                id="id_user"
+                name="id_user"
+                class="form-control"
+                th:value="${id_user}"
+                readonly
+              />
             </div>
           </div>
           <button type="submit" class="btn btn-success">Simpan Absensi</button>
         </form>
 
-        
         <!-- Footer Section -->
         <div class="footer-section bg-light mt-3 p-2 text-center">
           <p class="footer-text mb-0">© 2024 AbsenGo</p>
