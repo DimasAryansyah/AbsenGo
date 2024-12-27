@@ -37,8 +37,13 @@ public class DetailAbsensiController {
     }
 
     @PostMapping
-    public DetailAbsensi createDetailAbsensi(@RequestBody DetailAbsensi detailAbsensi) {
-        return detailAbsensiService.saveDetailAbsensi(detailAbsensi);
+    public ResponseEntity<DetailAbsensi> createDetailAbsensi(
+            @RequestParam Long userId,
+            @RequestParam Long absensiId,
+            @RequestParam String keterangan,
+            @RequestParam String jam) {
+        DetailAbsensi detailAbsensi = detailAbsensiService.createDetailAbsensi(userId, absensiId, keterangan, jam);
+        return ResponseEntity.ok(detailAbsensi);
     }
 
     @PutMapping("/{id}")
