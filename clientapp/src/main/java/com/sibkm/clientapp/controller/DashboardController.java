@@ -58,13 +58,6 @@ public class DashboardController {
         LocalDate today = LocalDate.now();
         String formattedDate = today.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
 
-        // Jika data kosong, kirim list kosong
-        if (rekapList.isEmpty()) {
-            model.addAttribute("message", "Belum ada peserta yang hadir");
-        } else {
-            model.addAttribute("rekapList", rekapList);
-        }
-
         // Kirim data ke model
         model.addAttribute("rekapList", rekapList);
         model.addAttribute("currentDate", formattedDate); // Kirim tanggal ke view

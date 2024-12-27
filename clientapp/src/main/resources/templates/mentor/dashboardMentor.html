@@ -33,35 +33,20 @@
         <table class="table table-bordered table-hover mt-3">
           <thead class="table-dark">
             <tr>
-              <th>No.</th>
               <th>Username</th>
-              <th>Tanggal</th>
               <th>Jam</th>
-              <th>Keterangan</th>
             </tr>
           </thead>
           <tbody>
-            <tr th:if="${#lists.isEmpty(rekapList)}">
-              <td colspan="5" class="text-center alert alert-info">
-                Tidak ada data absensi untuk tanggal ini.
-              </td>
-            </tr>
             <tr
               th:each="detailAbsensi, iterStat : ${rekapList}"
               th:if="${detailAbsensi.absensi.tanggal == currentDate} and ${detailAbsensi.keterangan == 'Hadir'}"
             >
-              <td th:text="${iterStat.index + 1}"></td>
               <td
                 th:text="${detailAbsensi.user != null ? detailAbsensi.user.username : 'N/A'}"
               ></td>
               <td
-                th:text="${detailAbsensi.absensi != null ? detailAbsensi.absensi.tanggal : 'N/A'}"
-              ></td>
-              <td
                 th:text="${detailAbsensi.jam != null ? detailAbsensi.jam : 'N/A'}"
-              ></td>
-              <td
-                th:text="${detailAbsensi.keterangan != null ? detailAbsensi.keterangan : 'N/A'}"
               ></td>
             </tr>
           </tbody>

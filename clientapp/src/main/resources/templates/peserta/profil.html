@@ -19,14 +19,14 @@
       <div class="card p-4 shadow-sm">
         <h3 class="fw-bold">Profil Peserta</h3>
         <hr />
-        <p>Welcome, your ID is: <span th:text="${username}"></span></p>
+
         <div class="mb-3">
           <label for="namaDepan" class="form-label">Nama Depan</label>
           <input
             type="text"
             class="form-control"
             id="namaDepan"
-            value="Ahmad"
+            th:value="${detail.namaDepan}"
             readonly
           />
         </div>
@@ -36,7 +36,7 @@
             type="text"
             class="form-control"
             id="namaBelakang"
-            value="Bilal"
+            th:value="${detail.namaBelakang}"
             readonly
           />
         </div>
@@ -46,7 +46,7 @@
             type="text"
             class="form-control"
             id="universitas"
-            value="Universitas Gadjah Mada"
+            th:value="${detail.detailMbkm.kampus}"
             readonly
           />
         </div>
@@ -56,96 +56,26 @@
             type="text"
             class="form-control"
             id="jurusan"
-            value="Teknik Informatika"
+            th:value="${detail.detailMbkm.jurusan}"
             readonly
           />
         </div>
-        <button
-          class="btn btn-primary"
-          data-bs-toggle="modal"
-          data-bs-target="#editModal"
+        <div class="mb-3">
+          <label for="jurusan" class="form-label">Jenis</label>
+          <input
+            type="text"
+            class="form-control"
+            id="jenis"
+            th:value="${detail.detailMbkm.jenis}"
+            readonly
+          />
+        </div>
+        <a
+          class="btn btn-warning"
+          th:href="@{/profil/edit/{id}(id=${detail.id_detail_user})}"
         >
           Edit
-        </button>
-      </div>
-    </div>
-
-    <!-- Modal Edit -->
-    <div
-      class="modal fade"
-      id="editModal"
-      tabindex="-1"
-      aria-labelledby="editModalLabel"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="editModalLabel">Edit Profil</h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            ></button>
-          </div>
-          <div class="modal-body">
-            <form id="editForm">
-              <div class="mb-3">
-                <label for="editNamaDepan" class="form-label">Nama Depan</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  id="editNamaDepan"
-                  value="Muhammad"
-                />
-              </div>
-              <div class="mb-3">
-                <label for="editNamaBelakang" class="form-label"
-                  >Nama Belakang</label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="editNamaBelakang"
-                  value="Aryan"
-                />
-              </div>
-              <div class="mb-3">
-                <label for="editUniversitas" class="form-label"
-                  >Universitas</label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="editUniversitas"
-                  value="Universitas Gadjah Mada"
-                />
-              </div>
-              <div class="mb-3">
-                <label for="editJurusan" class="form-label">Jurusan</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  id="editJurusan"
-                  value="Teknik Informatika"
-                />
-              </div>
-            </form>
-          </div>
-          <div class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              data-bs-dismiss="modal"
-            >
-              Close
-            </button>
-            <button type="button" class="btn btn-primary" id="saveChanges">
-              Save changes
-            </button>
-          </div>
-        </div>
+        </a>
       </div>
     </div>
 
