@@ -44,7 +44,7 @@ _(silahkan edit sesuai kebutuhan, ex:)_
 - Registration
   ![image](https://github.com/user-attachments/assets/d7d5e0b4-9a12-4120-9e78-5eb04769542f)
 
-- Dashboard Peserta
+- Dashboard (Peserta)
   ![image](https://github.com/user-attachments/assets/5aa76e7d-13fe-40b2-8541-c783dde9f388)
 
 - Menu: Rekap (Peserta)
@@ -60,7 +60,28 @@ _(silahkan edit sesuai kebutuhan, ex:)_
 - Menu: Agenda (Peserta)
   ![image](https://github.com/user-attachments/assets/f04f8b02-c97b-4974-80ef-89a2b6242558)
 
-- Dashboard Mentor
+- Dashboard (Mentor)
+  ![image](https://github.com/user-attachments/assets/ef3fd413-bc60-4226-b245-baebc02816d6)
+
+- Menu: Rekap (Mentor)
+  ![image](https://github.com/user-attachments/assets/f932cb41-f55b-4ee3-b8f3-aa4e99e03408)
+
+- Menu: Peserta (Mentor)
+  ![image](https://github.com/user-attachments/assets/bbe6ea2e-67ab-4658-8ce9-bdab8afebb5e)
+
+  Edit Peserta oleh (Mentor)
+  ![image](https://github.com/user-attachments/assets/a64c2c97-2678-4467-929c-fa66fca7b038)
+
+- Menu: Agenda (Mentor)
+  ![image](https://github.com/user-attachments/assets/bfaa4991-1a0c-4a31-9ce5-9bbf4bddb114)
+
+  Tambah Agenda oleh (Mentor)
+  ![image](https://github.com/user-attachments/assets/b18250d6-39a5-4f96-b37c-a06ec2b955d7)
+
+  Edit Agenda oleh (Mentor)
+  ![image](https://github.com/user-attachments/assets/c2c7c3df-f306-420d-a9ef-09b2f0298b14)
+
+  
 
 ---
 
