@@ -26,6 +26,16 @@ public class DetailAbsensiController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    // get by username
+    @GetMapping("/by-username")
+    public ResponseEntity<List<DetailAbsensi>> getDetailAbsensiByUsername(@RequestParam String username) {
+        List<DetailAbsensi> absensiList = detailAbsensiService.getDetailAbsensiByUsername(username);
+        if (absensiList.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(absensiList);
+    }
+
     @PostMapping
     public ResponseEntity<DetailAbsensi> createDetailAbsensi(
             @RequestParam Long userId,

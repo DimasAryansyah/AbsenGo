@@ -24,6 +24,10 @@ public class DetailAbsensiService {
         return detailAbsensiRepository.findById(id);
     }
 
+    public List<DetailAbsensi> getDetailAbsensiByUsername(String username) {
+        return detailAbsensiRepository.findByUsername(username);
+    }
+
     public DetailAbsensi saveDetailAbsensi(DetailAbsensi detailAbsensi) {
         return detailAbsensiRepository.save(detailAbsensi);
     }

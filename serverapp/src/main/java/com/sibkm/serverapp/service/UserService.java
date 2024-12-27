@@ -77,4 +77,10 @@ public class UserService {
     public void deleteUser(Long id) {
         userRepository.deleteById(id);
     }
+
+    public Long findIdByUsername(String username) {
+        Optional<User> user = userRepository.findByUsername(username); // Ganti ke findByUsername
+        return user.map(User::getId_user).orElse(null); // Gunakan map untuk menghindari NullPointerException
+    }
+
 }

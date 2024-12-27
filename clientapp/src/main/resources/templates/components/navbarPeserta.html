@@ -34,13 +34,18 @@
               <a class="nav-link" href="/dashboard-peserta">Dashboard</a>
             </li>
             <li class="nav-item">
+              <a class="nav-link" href="/rekap">Rekap</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="/profil">Profil</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="/agenda">Agenda</a>
+              <a class="nav-link" href="/list-agenda">Agenda</a>
             </li>
             <li class="nav-item">
-              <a class="btn btn-danger" href="/">Logout</a>
+              <form class="d-flex" th:action="@{/logout}" th:method="POST">
+                <button class="btn btn-danger" type="submit">Logout</button>
+              </form>
             </li>
           </ul>
         </div>

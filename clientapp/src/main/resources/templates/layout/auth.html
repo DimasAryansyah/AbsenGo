@@ -10,12 +10,7 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
-    <!-- icon web -->
-    <link
-      rel="shortcut icon"
-      th:href="@{/images/bulb.png}"
-      type="image/x-icon"
-    />
+
     <!-- Font Awesome -->
     <link
       rel="stylesheet"
@@ -127,6 +122,47 @@
       .btn-back:hover {
         background: white;
         color: #e65c00;
+      }
+
+      /* Menambahkan gaya untuk menandakan bahwa dropdown */
+      .custom-select {
+        position: relative;
+        appearance: none; /* Menghapus gaya default pada dropdown */
+        -webkit-appearance: none; /* Untuk Safari */
+        -moz-appearance: none; /* Untuk Firefox */
+        background-color: #ffffff;
+        border: 2px solid #e3e3e3;
+        padding-right: 40px; /* Memberikan ruang untuk ikon */
+        font-size: 16px;
+      }
+
+      .custom-select:focus {
+        border-color: #149b6c;
+        box-shadow: 0 0 0 0.2rem rgba(161, 196, 253, 0.25);
+      }
+
+      /* Ikon panah */
+      .dropdown {
+        position: relative;
+      }
+
+      .dropdown-icon {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none; /* Agar ikon tidak mengganggu interaksi pengguna */
+        color: #6c757d; /* Warna ikon */
+      }
+
+      /* Hover dan fokus pada dropdown */
+      .custom-select:hover,
+      .custom-select:focus {
+        border-color: #149b6c;
+      }
+
+      .custom-select option {
+        padding: 10px;
       }
     </style>
   </head>

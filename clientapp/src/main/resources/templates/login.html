@@ -13,7 +13,7 @@
     <div layout:fragment="content">
       <!-- btn back to welcome-->
       <div class="btn-back-container">
-        <a th:href="@{/}" class="btn btn-back">
+        <a th:href="@{/welcome}" class="btn btn-back">
           <i class="fas fa-arrow-left"></i> Back
         </a>
       </div>
@@ -26,7 +26,12 @@
                   <h3>AbsenGo</h3>
                   <p class="text-muted">Silahkan Login Terlebih Dahulu</p>
                 </div>
-                <form id="loginForm">
+                <form
+                  id="loginForm"
+                  th:action="@{/login}"
+                  th:method="POST"
+                  th:object="${loginRequest}"
+                >
                   <div class="form-group mb-3">
                     <label for="username">Username</label>
                     <div class="input-group">
@@ -39,6 +44,7 @@
                         name="username"
                         class="form-control border-start-0"
                         placeholder="Enter your username"
+                        th:field="*{username}"
                       />
                     </div>
                   </div>
@@ -54,6 +60,7 @@
                         name="password"
                         class="form-control border-start-0"
                         placeholder="Enter your password"
+                        th:field="*{password}"
                       />
                     </div>
                   </div>
@@ -65,20 +72,22 @@
                       aria-hidden="true"
                     ></span>
                   </button>
-                  <div class="text-center">
-                    <span class="text-muted">Belum Punya akun ?</span>
-                    <a
-                      href="/registration"
-                      class="text-primary text-decoration-none ms-1"
-                      >Register Disini</a
-                    >
-                  </div>
                 </form>
+                <div class="text-center">
+                  <span class="text-muted">Belum Punya akun ?</span>
+                  <a
+                    href="/registration"
+                    class="text-primary text-decoration-none ms-1"
+                    >Register Disini</a
+                  >
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+    <!-- js -->
+    <script></script>
   </body>
 </html>

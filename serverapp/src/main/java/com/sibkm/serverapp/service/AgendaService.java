@@ -28,6 +28,7 @@ public class AgendaService {
     public Agenda updateAgenda(Long id, Agenda agendaDetails) {
         return agendaRepository.findById(id).map(agenda -> {
             agenda.setJudul_agenda(agendaDetails.getJudul_agenda());
+            agenda.setAgenda(agendaDetails.getAgenda());
             agenda.setTahun_ajaran(agendaDetails.getTahun_ajaran());
             return agendaRepository.save(agenda);
         }).orElseThrow(() -> new RuntimeException("Agenda not found with id " + id));
